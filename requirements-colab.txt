@@ -1,0 +1,11 @@
+# Extra packages the Colab notebook installs (section 2, inline). PyTorch, transformers, numpy, pandas, matplotlib,
+# psutil and huggingface_hub ship with Colab. Lower bounds only; the versions the project was tested with are in
+# requirements-tested.txt. The notebook's interface and app.py both use gradio.
+pymupdf>=1.24
+chromadb>=0.5
+python-dotenv>=1.0
+sentence-transformers>=5.0
+transformers>=4.51
+accelerate>=1.0
+bitsandbytes>=0.46
+gradio>=6.0

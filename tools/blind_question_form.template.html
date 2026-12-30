@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizan blind question form</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --ink:#202124; --mute:#5f6368; --line:#e3e5ee; --accent:#4f29b7; --ok:#0b7a54; --bad:#b3261e; --warn:#8a5a00; --mark:#fff2a8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17151f; --card:#221f2e; --ink:#ece9f7; --mute:#a9a4bf; --line:#37324a; --accent:#a58bff; --ok:#5fd3a2; --bad:#ff8a80; --warn:#f0c36a; --mark:#5a4d00; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,"Segoe UI",Arial,sans-serif; }
+  header { padding:12px 16px; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { font-size:18px; margin:0; color:var(--accent); } h2 { font-size:15px; margin:0 0 8px; }
+  .mute { color:var(--mute); font-size:13px; }
+  .wrap { display:grid; grid-template-columns:minmax(320px,1fr) minmax(360px,1fr); gap:12px; padding:12px; max-width:1500px; margin:0 auto; }
+  @media (max-width:900px) { .wrap { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:12px; }
+  .ar { direction:rtl; text-align:right; unicode-bidi:plaintext; font-size:18px; line-height:1.9; white-space:pre-wrap; }
+  .page { max-height:46vh; overflow:auto; border:1px solid var(--line); border-radius:8px; padding:8px; }
+  input, select, textarea, button { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 8px; }
+  input[type=text], textarea, select { width:100%; } textarea { min-height:60px; }
+  .ar-in { direction:rtl; text-align:right; font-size:17px; unicode-bidi:plaintext; }
+  label { display:block; font-weight:600; font-size:13px; margin:10px 0 3px; color:var(--mute); }
+  button { cursor:pointer; } button.primary { background:var(--accent); color:#fff; border-color:var(--accent); } button:hover { border-color:var(--accent); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .row > * { flex:0 1 auto; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  mark { background:var(--mark); color:inherit; } table { width:100%; border-collapse:collapse; font-size:13px; } td, th { border-bottom:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+  .hit { cursor:pointer; padding:4px 6px; border-bottom:1px solid var(--line); } .hit:hover { background:var(--bg); }
+  .chk { min-height:20px; margin-top:4px; font-size:13px; } .pill { display:inline-block; padding:1px 8px; border-radius:99px; border:1px solid var(--line); margin-right:4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mizan blind question form</h1>
+  <div class="mute">Write your questions from the documents, in your own words, <b>without looking at any result</b>. The evidence phrase is checked live against the document text. Everything stays in this browser; export the CSV when you are done, then run <code>python scripts/make_blind_test.py --check yourfile.csv</code> (that check is the authority). Rules: <code>eval/blind_test/README.md</code>.</div>
+</header>
+<div class="wrap">
+  <section>
+    <div class="card">
+      <h2>1. Read the documents</h2>
+      <div class="row"><select id="corpus" style="max-width:120px"><option value="pdf">PDF</option><option value="web">Web</option></select><select id="doc" style="flex:1"></select><select id="page" style="max-width:90px"></select></div>
+      <div class="page ar" id="pagetext" style="margin-top:8px"></div>
+      <div class="mute" style="margin-top:6px">Click a word range in the page text and copy it into the evidence phrase (3 to 8 contiguous words from one sentence).</div>
+    </div>
+    <div class="card">
+      <h2>Search all documents</h2>
+      <input type="text" id="search" class="ar-in" placeholder="word or phrase" autocomplete="off">
+      <div id="hits" style="max-height:30vh;overflow:auto;margin-top:6px"></div>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <h2>2. Your question</h2>
+      <div class="row"><div style="flex:1"><label>Author (same on every row)</label><input type="text" id="author"></div></div>
+      <div class="row"><div><label>Answerable?</label><select id="answerable"><option value="yes">yes</option><option value="no">no (not in the documents)</option></select></div>
+        <div><label>Type</label><select id="type"></select></div></div>
+      <label>Question (Arabic, your own words, name the subject)</label><textarea id="question" class="ar-in" dir="rtl"></textarea>
+      <div class="chk" id="qchk"></div>
+      <div id="evidence">
+        <label>Evidence phrase (3 to 8 words copied from one sentence that answers it)</label><input type="text" id="phrase" class="ar-in" dir="rtl" autocomplete="off">
+        <div class="chk" id="pchk"></div>
+        <label>Alternative wording of the same evidence (optional)</label><input type="text" id="alt" class="ar-in" dir="rtl">
+        <label>Answer keywords (<code>;</code> = all required, <code>|</code> = alternatives; e.g. <code>3|ثلاث;سنوات</code>)</label><input type="text" id="kw" class="ar-in" dir="rtl">
+      </div>
+      <label>Reference answer (one correct sentence written from the source; for unanswerable: <span class="ar-in">غير مذكور في الوثائق.</span>)</label><textarea id="ref" class="ar-in" dir="rtl"></textarea>
+      <label>Notes (optional)</label><input type="text" id="notes">
+      <div class="row" style="margin-top:10px"><button class="primary" id="add">Add this question</button><button id="clear">Clear form</button><span id="addmsg" class="mute"></span></div>
+    </div>
+    <div class="card">
+      <h2>3. Your questions <span class="mute" id="count"></span></h2>
+      <div id="quota" class="mute"></div>
+      <div style="overflow:auto;max-height:34vh"><table id="list"></table></div>
+      <div class="row" style="margin-top:8px"><button class="primary" id="export">Download CSV</button><span class="mute">Columns match <code>eval/blind_test/template.csv</code>. A teammate then reads 5 of your rows against the source.</span></div>
+    </div>
+  </section>
+</div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var TYPES = ["direct", "number", "duration", "fee", "condition", "list", "procedure", "paraphrase", "unanswerable"], NUMERIC = ["number", "duration", "fee"];
+  var QUOTA = D.quota, MAX_DOCS = D.max_docs, MIN_WORDS = D.min_words, KEY = "mizan-blind-form:" + D.fingerprint;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---- canonicalizer: tables exported from src/preprocessing.py, same order of steps as canonical_for_eval
+  function tab(o) { var m = {}; Object.keys(o).forEach(function (k) { m[k] = o[k]; }); return m; }
+  var T = D.canon, TABLES = ["invisible", "alef", "ya", "persian", "ta", "hamza", "digits"].map(function (n) { return tab(T[n]); });
+  var DIAC = new RegExp(T.diacritics, "g"), SPACE_MARK = new RegExp(" (?=[" + T.marks + "])", "g");
+  function translate(s, m) { var out = ""; for (var ch of s) { var cp = String(ch.codePointAt(0)); out += (cp in m) ? (m[cp] === null ? "" : m[cp]) : ch; } return out; }
+  function canon(text) {
+    var t = String(text || "").normalize("NFKC").replace(SPACE_MARK, "");
+    t = translate(t, TABLES[0]).split(T.tatweel).join("").replace(DIAC, "");
+    for (var i = 1; i < TABLES.length; i++) t = translate(t, TABLES[i]);
+    t = t.toLowerCase().split("ا").join("");
+    return t.replace(/[^\p{L}\p{N}_]+/gu, " ").replace(/\s+/g, " ").trim();
+  }
+  var PAGES = D.pages.map(function (p) { return { d: p.d, p: p.p, t: p.t, c: canon(p.t), k: p.k }; });
+  var DEVQ = D.dev_questions.map(function (q) { return canon(q); });
+
+  // ---- reading panel
+  var cur = { corpus: "pdf", doc: "", page: 0 };
+  function docs(corpus) { var s = {}; PAGES.forEach(function (p) { if (p.k === corpus) s[p.d] = 1; }); return Object.keys(s); }
+  function fillDocs() {
+    var sel = $("doc"); sel.innerHTML = ""; docs(cur.corpus).forEach(function (d) { var o = document.createElement("option"); o.value = d; o.textContent = d; sel.appendChild(o); });
+    cur.doc = sel.value; fillPages();
+  }
+  function fillPages() {
+    var sel = $("page"); sel.innerHTML = ""; PAGES.filter(function (p) { return p.k === cur.corpus && p.d === cur.doc; }).forEach(function (p) { var o = document.createElement("option"); o.value = p.p; o.textContent = "p. " + p.p; sel.appendChild(o); });
+    cur.page = sel.value ? Number(sel.value) : 0; showPage();
+  }
+  function showPage(mark) {
+    var p = PAGES.filter(function (x) { return x.k === cur.corpus && x.d === cur.doc && x.p === cur.page; })[0], el = $("pagetext");
+    el.textContent = p ? p.t : "";
+    el.scrollTop = 0;
+  }
+  $("corpus").onchange = function () { cur.corpus = this.value; fillDocs(); };
+  $("doc").onchange = function () { cur.doc = this.value; fillPages(); };
+  $("page").onchange = function () { cur.page = Number(this.value); showPage(); };
+
+  // ---- search
+  $("search").oninput = function () {
+    var q = canon(this.value), box = $("hits"); box.innerHTML = "";
+    if (q.length < 3) return;
+    var n = 0;
+    PAGES.forEach(function (p) {
+      if (n >= 40) return; var i = p.c.indexOf(q); if (i < 0) return; n++;
+      var div = document.createElement("div"); div.className = "hit ar";
+      var meta = document.createElement("div"); meta.className = "mute"; meta.style.direction = "ltr"; meta.style.textAlign = "left"; meta.textContent = p.k + " · " + p.d + " · p. " + p.p;
+      var snip = document.createElement("div"); snip.textContent = "…" + p.c.slice(Math.max(0, i - 40), i + q.length + 60) + "…";
+      div.appendChild(meta); div.appendChild(snip);
+      div.onclick = function () { $("corpus").value = p.k; cur.corpus = p.k; fillDocs(); $("doc").value = p.d; cur.doc = p.d; fillPages(); $("page").value = p.p; cur.page = p.p; showPage(); };
+      box.appendChild(div);
+    });
+    if (!n) box.innerHTML = '<div class="mute">no match</div>';
+  };
+
+  // ---- form state and checks
+  var rows = []; try { rows = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(rows)); localStorage.setItem(KEY + ":author", $("author").value); } catch (e) {} }
+  TYPES.forEach(function (t) { var o = document.createElement("option"); o.value = t; o.textContent = t; $("type").appendChild(o); });
+  try { $("author").value = localStorage.getItem(KEY + ":author") || ""; } catch (e) {}
+  function words(s) { return canon(s).split(" ").filter(Boolean); }
+  function jaccard(a, b) { var A = new Set(a), B = new Set(b), i = 0; A.forEach(function (x) { if (B.has(x)) i++; }); return (A.size + B.size - i) ? i / (A.size + B.size - i) : 0; }
+  function msg(el, items) { el.innerHTML = ""; items.forEach(function (it) { var s = document.createElement("span"); s.className = "pill " + it[0]; s.textContent = it[1]; el.appendChild(s); }); }
+  function checkQuestion() {
+    var q = $("question").value.trim(), items = [], cq = canon(q);
+    if (q) {
+      var ar = (q.match(/[؀-ۿ]/g) || []).length / Math.max(1, (q.match(/\p{L}/gu) || []).length);
+      if (ar < 0.6) items.push(["bad", "write the question in Arabic"]);
+      if (DEVQ.indexOf(cq) >= 0) items.push(["bad", "identical to a development question: write your own"]);
+      else if (DEVQ.some(function (d) { return jaccard(words(q), d.split(" ")) >= 0.75; })) items.push(["warn", "very close to a development question: change the wording"]);
+      if (words(q).length < 4) items.push(["warn", "very short"]);
+      if (!items.length) items.push(["ok", "question looks fine"]);
+    }
+    msg($("qchk"), items); return items;
+  }
+  function checkPhrase() {
+    var ph = $("phrase").value.trim(), items = [], found = null;
+    if ($("answerable").value === "no") { msg($("pchk"), []); return { items: [], ok: true }; }
+    if (!ph) { msg($("pchk"), []); return { items: [], ok: false }; }
+    var cp = canon(ph), nw = cp.split(" ").filter(Boolean).length;
+    if (nw < MIN_WORDS) items.push(["bad", "too short: use at least " + MIN_WORDS + " words"]);
+    if (nw > 8) items.push(["warn", nw + " words: use 3 to 8"]);
+    var inCorpus = PAGES.filter(function (p) { return p.k === cur.corpus && p.c.indexOf(cp) >= 0; });
+    var docSet = {}; inCorpus.forEach(function (p) { docSet[p.d] = 1; });
+    var nd = Object.keys(docSet).length;
+    var onThisDoc = inCorpus.filter(function (p) { return p.d === cur.doc; }), onThisPage = onThisDoc.filter(function (p) { return p.p === cur.page; });
+    if (!inCorpus.length) items.push(["bad", "not found in any " + cur.corpus + " document: check the spelling against the page text"]);
+    else {
+      if (!onThisDoc.length) items.push(["bad", "not in the document you selected (found in: " + Object.keys(docSet).slice(0, 3).join(", ") + ")"]);
+      else if (!onThisPage.length) items.push(["warn", "in this document, but on page " + onThisDoc.map(function (p) { return p.p; }).slice(0, 4).join(", ") + ", not p. " + cur.page]);
+      else items.push(["ok", "found in " + cur.doc + " p. " + cur.page]);
+      if (nd > MAX_DOCS) items.push(["warn", "found in " + nd + " documents: too generic to be gold, add words"]);
+      else if (nd > 1) items.push(["warn", "also found in " + (nd - 1) + " other document(s): name the subject in the question"]);
+    }
+    var qw = words($("question").value), pw = cp.split(" ");
+    if (qw.length && pw.length) { var share = pw.filter(function (w) { return qw.indexOf(w) >= 0; }).length / pw.length; if (share > 0.7) items.push(["warn", "the phrase mostly repeats your question: choose a sentence that answers it"]); }
+    msg($("pchk"), items);
+    return { items: items, ok: onThisDoc.length > 0 && nw >= MIN_WORDS };
+  }
+  $("question").oninput = function () { checkQuestion(); checkPhrase(); };
+  $("phrase").oninput = checkPhrase; $("answerable").onchange = function () {
+    $("evidence").style.display = this.value === "no" ? "none" : ""; if (this.value === "no") { $("type").value = "unanswerable"; if (!$("ref").value) $("ref").value = "غير مذكور في الوثائق."; }
+    checkPhrase();
+  };
+  $("doc").addEventListener("change", checkPhrase); $("page").addEventListener("change", checkPhrase); $("corpus").addEventListener("change", checkPhrase);
+
+  function render() {
+    var tb = $("list"); tb.innerHTML = '<tr><th>#</th><th>corpus</th><th>type</th><th>question</th><th></th></tr>';
+    rows.forEach(function (r, i) {
+      var tr = document.createElement("tr");
+      [i + 1, r.corpus, r.type, r.question.slice(0, 70)].forEach(function (v, j) { var td = document.createElement("td"); td.textContent = v; if (j === 3) td.className = "ar"; tr.appendChild(td); });
+      var td = document.createElement("td"), b = document.createElement("button"); b.textContent = "delete"; b.onclick = function () { if (confirm("Delete row " + (i + 1) + "?")) { rows.splice(i, 1); save(); render(); } }; td.appendChild(b); tr.appendChild(td); tb.appendChild(tr);
+    });
+    var me = rows, pdfA = me.filter(function (r) { return r.corpus === "pdf" && r.answerable === "yes"; }).length, webA = me.filter(function (r) { return r.corpus === "web" && r.answerable === "yes"; }).length,
+        un = me.filter(function (r) { return r.answerable === "no"; }).length, num = me.filter(function (r) { return NUMERIC.indexOf(r.type) >= 0; }).length;
+    $("count").textContent = "(" + rows.length + ")";
+    function q(label, have, need) { return '<span class="pill ' + (have >= need ? "ok" : "warn") + '">' + label + " " + have + "/" + need + "</span>"; }
+    $("quota").innerHTML = q("total", rows.length, QUOTA.per_author_min) + q("PDF answerable", pdfA, QUOTA.pdf_answerable) + q("web answerable", webA, QUOTA.web_answerable) + q("unanswerable", un, QUOTA.unanswerable) + q("number/duration/fee", num, QUOTA.numeric);
+  }
+  function clearForm() { ["question", "phrase", "alt", "kw", "ref", "notes"].forEach(function (id) { $(id).value = ""; }); $("answerable").value = "yes"; $("evidence").style.display = ""; $("type").value = "direct"; msg($("qchk"), []); msg($("pchk"), []); }
+  $("clear").onclick = clearForm;
+  $("add").onclick = function () {
+    var a = $("author").value.trim(), q = $("question").value.trim(), ans = $("answerable").value, errs = [];
+    if (!a) errs.push("author is empty"); if (!q) errs.push("question is empty"); if (!$("ref").value.trim()) errs.push("reference answer is empty");
+    var pc = checkPhrase(); if (ans === "yes" && !pc.ok) errs.push("the evidence phrase is not valid yet (see the red note)");
+    if (checkQuestion().some(function (i) { return i[0] === "bad"; })) errs.push("fix the question first");
+    if (ans === "yes" && NUMERIC.indexOf($("type").value) >= 0 && !$("kw").value.trim()) errs.push("numeric questions need answer keywords");
+    if (errs.length) { $("addmsg").className = "bad"; $("addmsg").textContent = errs.join("; "); return; }
+    var p = ans === "yes" ? PAGES.filter(function (x) { return x.k === cur.corpus && x.d === cur.doc && x.p === cur.page; })[0] : null;
+    rows.push({ author: a, corpus: cur.corpus, question: q, answerable: ans, source_doc: ans === "yes" ? cur.doc : "", source_page: ans === "yes" ? String(cur.page) : "", evidence_phrase: ans === "yes" ? $("phrase").value.trim() : "",
+                alt_phrase: ans === "yes" ? $("alt").value.trim() : "", answer_keywords: ans === "yes" ? $("kw").value.trim() : "", reference_answer: $("ref").value.trim(), type: ans === "no" ? "unanswerable" : $("type").value, notes: $("notes").value.trim() });
+    save(); render(); clearForm(); $("addmsg").className = "ok"; $("addmsg").textContent = "added (" + rows.length + ")";
+  };
+  $("export").onclick = function () {
+    var cols = ["author", "corpus", "question", "answerable", "source_doc", "source_page", "evidence_phrase", "alt_phrase", "answer_keywords", "reference_answer", "type", "notes"];
+    var csv = "﻿" + [cols].concat(rows.map(function (r) { return cols.map(function (c) { return r[c]; }); })).map(function (r) { return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n") + "\r\n";
+    var name = ($("author").value.trim() || "yourname").replace(/[^\w؀-ۿ-]+/g, "_") + ".csv", a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  };
+  $("author").oninput = save;
+  fillDocs(); render();
+  window.__mizanBlind = { canon: canon, pages: PAGES.length, rows: function () { return rows; } };     // for the tests
+})();
+</script>
+</body>
+</html>

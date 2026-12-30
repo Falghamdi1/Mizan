@@ -1,0 +1,177 @@
+{
+ "_about": "Narration for the Mizan project video. ar = what is said, as written in the script; tts = the same sentence spelled for the speech model (English terms in Arabic letters, numbers in words, commas where a pause helps); en = the English subtitle. Every number is traced in video/README.md.",
+ "lines": [
+  {
+   "id": "a1",
+   "scene": "hook",
+   "ar": "هذا سطرٌ حقيقيٌّ من لائحةٍ لوزارة السياحة.",
+   "tts": "هذا سطرٌ حقيقيٌّ، من لائحةٍ لوزارة السياحة.",
+   "en": "This is a real line from a Ministry of Tourism regulation."
+  },
+  {
+   "id": "a2",
+   "scene": "hook",
+   "ar": "وهكذا يصل إلى النموذج بعد استخراجه من ملف PDF: «لا تزيد» صارت «ال تزيد»، فضاع النفي.",
+   "tts": "وهكذا يصلُ إلى النموذج، بعدَ استخراجه من ملفِّ بي دي إف: لا تزيد، صارت: ال تزيد. فضاعَ النفي.",
+   "en": "This is how the model receives it after PDF extraction: “does not exceed” turned into “al tazid”, and the negation is gone.",
+   "asr_skip": [
+    "بي دي إف"
+   ]
+  },
+  {
+   "id": "a3",
+   "scene": "hook",
+   "ar": "وحروف التطويل وحدها تملأ قرابة ثلث الرموز.",
+   "tts": "وحروفُ التطويلِ وحدها، تملأُ قرابةَ ثُلثِ الرموز.",
+   "en": "Stretched kashida letters alone fill almost a third of the tokens."
+  },
+  {
+   "id": "b1",
+   "scene": "reveal",
+   "ar": "بنينا «ميزان»: نظامَ ذكاءٍ اصطناعيٍّ توليديٍّ متكاملًا، يجيب من وثائق لوائح السياحة.",
+   "tts": "بنينا ميزان: نظامَ ذكاءٍ اصطناعيٍّ توليديٍّ متكاملًا، يُجيبُ من وثائقِ لوائحِ السياحة.",
+   "en": "We built Mizan: a complete Gen AI system that answers from tourism regulations."
+  },
+  {
+   "id": "b2",
+   "scene": "reveal",
+   "ar": "وبنيناه مرتين بالوثائق والنماذج نفسها، والفرق الوحيد: معالجة النص العربي.",
+   "tts": "وبنيناهُ مرّتين، بالوثائقِ والنماذجِ نفسِها. والفرقُ الوحيد: معالجةُ النصِّ العربيّ.",
+   "en": "We built it twice, with the same documents and models. The only difference: how the Arabic text is processed."
+  },
+  {
+   "id": "c1",
+   "scene": "pipeline",
+   "ar": "القياسي ينظّف المسافات فقط، أما ميزان-لايت فيُصلح تلف الاستخراج.",
+   "tts": "القياسيُّ يُنظِّفُ المسافاتِ فقط. أمّا ميزان لايت، فيُصلِحُ تلفَ الاستخراج.",
+   "en": "Standard only cleans whitespace. Mizan-lite repairs the extraction damage."
+  },
+  {
+   "id": "c2",
+   "scene": "pipeline",
+   "ar": "ثم يتطابق المساران: نموذج تضمين يجد عشرين مقطعًا، ومُعيد ترتيب يختار أربعة، والنموذج الأساسي Qwen3-4B يكتب الإجابة منها،",
+   "tts": "ثم يتطابقُ المساران: نموذجُ تضمينٍ يجدُ عشرينَ مقطعًا، ومُعيدُ ترتيبٍ يختارُ أربعة، والنموذجُ الأساسيُّ كوين ثري فور بي، يكتبُ الإجابةَ منها،",
+   "en": "From there the paths are identical: an embedding model finds 20 passages, a reranker keeps 4, and the base model, Qwen3-4B, writes the answer from them,",
+   "asr_skip": [
+    "عشرينَ",
+    "أربعة",
+    "كوين ثري فور بي"
+   ]
+  },
+  {
+   "id": "c3",
+   "scene": "pipeline",
+   "ar": "بموجِّهٍ صمّمناه كي يستشهد بالصفحة أو يعتذر.",
+   "tts": "بموجِّهٍ صمّمناه، كي يستشهدَ بالصفحة، أو يعتذر.",
+   "en": "with a prompt we designed so that it cites the page or declines."
+  },
+  {
+   "id": "d1",
+   "scene": "demo",
+   "ar": "نسأل ميزان: متى يطلب المرفق شهادة التصنيف؟",
+   "tts": "نسألُ ميزان: متى يطلبُ المرفقُ شهادةَ التصنيف؟",
+   "en": "We ask Mizan: when must a facility request its classification certificate?"
+  },
+  {
+   "id": "d2",
+   "scene": "demo",
+   "ar": "القياسي لم يجد الدليل، فأجاب بستين يومًا من لائحةٍ أخرى. أما ميزان-لايت فوجد الصفحة الصحيحة: مئةٌ وثمانون يومًا.",
+   "tts": "القياسيُّ لم يجدِ الدليل، فأجابَ بستّينَ يومًا من لائحةٍ أخرى. أمّا ميزان لايت، فوجدَ الصفحةَ الصحيحة: مئةٌ وثمانونَ يومًا.",
+   "en": "Standard missed the evidence and answered 60 days, from another regulation. Mizan-lite found the right page: 180 days.",
+   "asr_skip": [
+    "بستّينَ",
+    "مئةٌ وثمانونَ"
+   ]
+  },
+  {
+   "id": "e1",
+   "scene": "insights",
+   "ar": "ثم يشرح Mizan Insights الفرق بحقائق يحسبها الكود، ويُفحص الشرح قبل عرضه.",
+   "tts": "ثم يشرحُ ميزان إنسايتس الفرق، بحقائقَ يحسبُها الكود، ويُفحَصُ الشرحُ قبلَ عرضه.",
+   "en": "Then Mizan Insights explains the difference from facts computed by code, and the explanation is checked before it is shown.",
+   "asr_skip": [
+    "ميزان إنسايتس"
+   ]
+  },
+  {
+   "id": "e2",
+   "scene": "insights",
+   "ar": "هنا وجد ميزان-لايت وحده الدليل، لكنه لا يحكم من سؤالٍ واحد.",
+   "tts": "هنا وجدَ ميزان لايت، وحدَهُ الدليل. لكنّه لا يحكمُ من سؤالٍ واحد.",
+   "en": "Here only Mizan-lite found the evidence, but it won't judge from a single question."
+  },
+  {
+   "id": "f1",
+   "scene": "results",
+   "ar": "ثم اختبرناه على ٢٦٦ سؤالًا مغلقًا.",
+   "tts": "ثم اختبرناه على مئتينِ وستّةٍ وستّينَ سؤالًا مغلقًا.",
+   "en": "Then we tested it on 266 blind questions.",
+   "asr_skip": [
+    "مئتينِ وستّةٍ وستّينَ"
+   ]
+  },
+  {
+   "id": "f2",
+   "scene": "results",
+   "ar": "في ملفات PDF وجد ميزان-لايت الدليل الصحيح في ٨٠٪ من الأسئلة مقابل ٦٨٪، ويضيق الفرق مع عناوين اللوائح.",
+   "tts": "في ملفّاتِ بي دي إف، وجدَ مِيزان لايتْ، الدليلَ الصحيحَ في ثمانينَ بالمئة من الأسئلة، مقابلَ ثمانيةٍ وستّين. ويضيقُ الفرقُ مع عناوينِ اللوائح.",
+   "en": "On PDFs, Mizan-lite found the right evidence for 80% of questions, against 68%; the gap narrows when regulation titles are added.",
+   "asr_skip": [
+    "بي دي إف",
+    "ثمانينَ بالمئة",
+    "ثمانيةٍ وستّينَ"
+   ]
+  },
+  {
+   "id": "f3",
+   "scene": "results",
+   "ar": "وعلى نصوص الويب السليمة: لا فرق.",
+   "tts": "وعلى نصوصِ الويبِ السليمة: لا فرق.",
+   "en": "On clean web text: no difference."
+  },
+  {
+   "id": "f4",
+   "scene": "results",
+   "ar": "وفهرس ملفات PDF أصغر بنحو الثلث.",
+   "tts": "وفهرسُ ملفّاتِ بي دي إف، أصغرُ بنحوِ الثُّلث.",
+   "en": "And the PDF index is about a third smaller.",
+   "asr_skip": [
+    "بي دي إف"
+   ]
+  },
+  {
+   "id": "f5",
+   "scene": "results",
+   "ar": "وفي التقييم البشري الأعمى: لا خسارة على الويب، وفرق PDF غير مميّز إحصائيًّا.",
+   "tts": "وفي التقييمِ البشريِّ الأعمى: لا خسارةَ على الويب، وفرقُ بي دي إف، غيرُ مميَّزٍ إحصائيًّا.",
+   "en": "In blind human grading: no loss on the web; the PDF difference is not statistically distinguishable.",
+   "asr_skip": [
+    "بي دي إف"
+   ]
+  },
+  {
+   "id": "f6",
+   "scene": "results",
+   "ar": "ولم يُثبت ضبط LoRA فائدة، فأبقينا النموذج الأساسي.",
+   "tts": "ولم يُثبِت ضبطُ لورا فائدة، فأبقينا النموذجَ الأساسي.",
+   "en": "LoRA fine-tuning showed no benefit, so we kept the base model.",
+   "asr_skip": [
+    "لورا"
+   ]
+  },
+  {
+   "id": "g1",
+   "scene": "close",
+   "ar": "الخلاصة: إصلاح النص العربي يساعد حيث يتلف، ولا يضرّ حيث يسلم.",
+   "tts": "الخلاصة: إصلاحُ النصِّ العربيّ، يُساعدُ حيثُ يتلَف، ولا يضُرُّ حيثُ يسلَم.",
+   "en": "The takeaway: repairing Arabic text helps where it is damaged, and does no harm where it is clean."
+  },
+  {
+   "id": "g2",
+   "scene": "close",
+   "ar": "ميزان: نقيس، ولا نفترض.",
+   "tts": "ميزان: نَقيسُ، ولا نَفترِض.",
+   "en": "Mizan: we measure; we don't assume."
+  }
+ ]
+}

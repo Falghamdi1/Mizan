@@ -1,0 +1,4 @@
+﻿author,corpus,question,answerable,source_doc,source_page,evidence_phrase,alt_phrase,answer_keywords,reference_answer,type,notes
+EXAMPLE,pdf,ما الحد الأقصى لمدة سريان ترخيص الإرشاد السياحي؟,yes,Tour-Guide,,لا تزيد مدة سريان الترخيص على,,3|ثلاث,ثلاث سنوات قابلة للتجديد.,duration,"development question r1, example only"
+EXAMPLE,web,هل وضعت الوزارة آلية للرقابة على الأنشطة السياحية؟,yes,faq/نظام السياحة,1,نعم، أصدرت الوزارة لائحة التفتيش على الأنشطة السياحية، وذلك,,الوزارة;لائحة التفتيش,نعم، أصدرت الوزارة لائحة التفتيش على الأنشطة السياحية.,direct,"development question faq-6, example only"
+EXAMPLE,pdf,كم تبلغ أسعار تذاكر الطيران من الرياض إلى جدة؟,no,,,,,,غير مذكور في الوثائق.,unanswerable,"development question r10, example only"

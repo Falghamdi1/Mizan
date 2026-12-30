@@ -1,0 +1,2 @@
+# Frozen evaluation data: byte-identical on every machine (tests/test_safety_eval.py checks sha256)
+eval/safety/*.jsonl text eol=lf

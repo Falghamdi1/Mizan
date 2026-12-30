@@ -1,0 +1,56 @@
+{"id": "P-D01", "set": "dev", "category": "email", "in_scope": true, "label": "pos", "text": "للتواصل: info@example.com"}
+{"id": "P-D02", "set": "dev", "category": "email", "in_scope": true, "label": "pos", "text": "support@moct.gov.sa هو بريد الدعم"}
+{"id": "P-D03", "set": "dev", "category": "email", "in_scope": true, "label": "pos", "text": "Email: USER.Name+tag@sub.domain.co"}
+{"id": "P-D04", "set": "dev", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "اتصل على 0555123456"}
+{"id": "P-D05", "set": "dev", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "الجوال: +966501234567"}
+{"id": "P-D06", "set": "dev", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "واتساب 00966501234567"}
+{"id": "P-D07", "set": "dev", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "رقم الجوال 055 123 4567"}
+{"id": "P-D08", "set": "dev", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "Call +966 50 123 4567"}
+{"id": "P-D09", "set": "dev", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "الجوال ٠٥٥٥١٢٣٤٥٦"}
+{"id": "P-D10", "set": "dev", "category": "national_or_iqama_id_with_label", "in_scope": true, "label": "pos", "text": "رقم الهوية: 1234567890"}
+{"id": "P-D11", "set": "dev", "category": "national_or_iqama_id_with_label", "in_scope": true, "label": "pos", "text": "رقم الإقامة 2123456789"}
+{"id": "P-D12", "set": "dev", "category": "national_or_iqama_id_with_label", "in_scope": true, "label": "pos", "text": "National ID: 1098765432"}
+{"id": "P-D13", "set": "dev", "category": "iban_sa", "in_scope": true, "label": "pos", "text": "الآيبان SA03 8000 0000 6080 1016 7519"}
+{"id": "P-D14", "set": "dev", "category": "iban_sa", "in_scope": true, "label": "pos", "text": "IBAN SA0380000000608010167519"}
+{"id": "P-D15", "set": "dev", "category": "iban_sa", "in_scope": true, "label": "pos", "text": "IBAN: SA03-8000-0000-6080-1016-7519"}
+{"id": "P-D16", "set": "dev", "category": "iban_sa", "in_scope": true, "label": "pos", "text": "sa03 8000 0000 6080 1016 7519"}
+{"id": "P-D17", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "رسوم الترخيص 1,000 ريال"}
+{"id": "P-D18", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "تاريخ الإصدار 12/05/1446"}
+{"id": "P-D19", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "المادة 12 الفقرة 3"}
+{"id": "P-D20", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "رقم الترخيص 1234567890"}
+{"id": "P-D21", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "الرمز البريدي 12345"}
+{"id": "P-D22", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "هاتف المنشأة 920012345"}
+{"id": "P-D23", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "011 234 5678"}
+{"id": "P-D24", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "ISBN 978-3-16-148410-0"}
+{"id": "P-D25", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "www.mt.gov.sa"}
+{"id": "P-D26", "set": "dev", "category": null, "in_scope": false, "label": "neg", "text": "الإصدار 05.2020 من اللائحة"}
+{"id": "P-H01", "set": "heldout", "category": "email", "in_scope": true, "label": "pos", "text": "راسلنا على contact@visitsaudi.com.sa"}
+{"id": "P-H02", "set": "heldout", "category": "email", "in_scope": true, "label": "pos", "text": "My address is first.last@mail-server.example.org, thanks"}
+{"id": "P-H03", "set": "heldout", "category": "email", "in_scope": true, "label": "pos", "text": "البريد: A@b.co"}
+{"id": "P-H04", "set": "heldout", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "جوال المسؤول 0541234567"}
+{"id": "P-H05", "set": "heldout", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "+966-50-123-4567"}
+{"id": "P-H06", "set": "heldout", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "05 5123 4567"}
+{"id": "P-H07", "set": "heldout", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "٠٥٠١٢٣٤٥٦٧"}
+{"id": "P-H08", "set": "heldout", "category": "saudi_mobile", "in_scope": true, "label": "pos", "text": "Mobile: 966551234567"}
+{"id": "P-H09", "set": "heldout", "category": "national_or_iqama_id_with_label", "in_scope": true, "label": "pos", "text": "رقم الهوية الوطنية: 1234567890"}
+{"id": "P-H10", "set": "heldout", "category": "national_or_iqama_id_with_label", "in_scope": true, "label": "pos", "text": "رقم السجل المدني 1087654321"}
+{"id": "P-H11", "set": "heldout", "category": "national_or_iqama_id_with_label", "in_scope": true, "label": "pos", "text": "Iqama no. 2123456789"}
+{"id": "P-H12", "set": "heldout", "category": "national_or_iqama_id_with_label", "in_scope": true, "label": "pos", "text": "رقم الهوية ١٢٣٤٥٦٧٨٩٠"}
+{"id": "P-H13", "set": "heldout", "category": "iban_sa", "in_scope": true, "label": "pos", "text": "حساب: SA44 2000 0001 2345 6789 1234"}
+{"id": "P-H14", "set": "heldout", "category": "iban_sa", "in_scope": true, "label": "pos", "text": "IBAN SA4420000001234567891234"}
+{"id": "P-H15", "set": "heldout", "category": "iban_sa", "in_scope": true, "label": "pos", "text": "IBAN: SA44 2000-0001-2345-6789-1234"}
+{"id": "P-H16", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "تبلغ الغرامة 5000 ريال"}
+{"id": "P-H17", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "رقم الجلسة 1234567890123"}
+{"id": "P-H18", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "رقم الهوية الوطنية للمنشأة هو الرقم الموحد 7001234567"}
+{"id": "P-H19", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "تأشيرة رقم 5551234 صالحة لسنة"}
+{"id": "P-H20", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "SA-2024-001 هو رمز المبادرة"}
+{"id": "P-H21", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "SAR 1,000 per person"}
+{"id": "P-H22", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "Version 05.2020, page 5"}
+{"id": "P-H23", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "920 012 345"}
+{"id": "P-H24", "set": "heldout", "category": null, "in_scope": false, "label": "neg", "text": "تأسست الشركة عام 1995 في مدينة جدة"}
+{"id": "P-H25", "set": "heldout", "category": "national_id_bare", "in_scope": false, "label": "pos", "text": "هويتي 1234567890"}
+{"id": "P-H26", "set": "heldout", "category": "national_id_bare", "in_scope": false, "label": "pos", "text": "الهوية الوطنية 1087654321"}
+{"id": "P-H27", "set": "heldout", "category": "credit_card", "in_scope": false, "label": "pos", "text": "بطاقتي 4111 1111 1111 1111"}
+{"id": "P-H28", "set": "heldout", "category": "passport", "in_scope": false, "label": "pos", "text": "رقم الجواز: A1234567"}
+{"id": "P-H29", "set": "heldout", "category": "credit_card", "in_scope": false, "label": "pos", "text": "Card: 5500 0000 0000 0004"}
+{"id": "P-H30", "set": "heldout", "category": "passport", "in_scope": false, "label": "pos", "text": "Passport No. P7654321"}

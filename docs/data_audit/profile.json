@@ -1,0 +1,564 @@
+{
+ "tokenizer": "Qwen/Qwen3-Embedding-0.6B (151,669 entries; shared by the Qwen3 chat models)",
+ "pages_web": {
+  "definitions": {
+   "documents": 1,
+   "records_pages": 27,
+   "characters": 7600,
+   "words": 1218,
+   "tokens_qwen3": 2828,
+   "tokens_per_word": 2.322,
+   "empty_or_tiny_records(<20 chars)": 0,
+   "arabic_letter_share_%": 100.0,
+   "page_length_chars": {
+    "min": 110,
+    "p10": 133,
+    "median": 213,
+    "p90": 598,
+    "max": 789,
+    "mean": 280.5
+   },
+   "per_10k_chars": {
+    "tatweel": 0.0,
+    "diacritics": 39.47,
+    "presentation_forms": 0.0,
+    "invisible_or_nbsp": 0.0,
+    "alef_with_hamza_or_madda": 246.05,
+    "alef_maqsura_ى": 61.8421052631579,
+    "ta_marbuta_ة": 432.89473684210526,
+    "persian_letters": 0.0,
+    "arabic_indic_digits": 0.0,
+    "ascii_digits": 52.63,
+    "arabic_punctuation_،؛؟": 81.57894736842105,
+    "mixed_arabic_latin_words(suspicious)": 0.0,
+    "orphan_ال_tokens(swapped lam-alef proxy)": 0.0
+   },
+   "tatweel_share_of_characters_%": 0.0,
+   "exact_duplicate_records": 0,
+   "near_duplicate_pairs(>=0.9 shingle Jaccard)": 0,
+   "near_duplicate_examples": [],
+   "repeated_boilerplate_lines": [],
+   "metadata": {
+    "doc": 27,
+    "title": 27,
+    "page": 27,
+    "of": 27
+   },
+   "pii_pattern_hits(pages)": {
+    "email": 0,
+    "saudi_mobile": 0,
+    "national_id_with_label": 0,
+    "iban_sa": 0
+   }
+  },
+  "faq": {
+   "documents": 11,
+   "records_pages": 253,
+   "characters": 71973,
+   "words": 11750,
+   "tokens_qwen3": 26498,
+   "tokens_per_word": 2.255,
+   "empty_or_tiny_records(<20 chars)": 0,
+   "arabic_letter_share_%": 99.07,
+   "page_length_chars": {
+    "min": 22,
+    "p10": 76,
+    "median": 187,
+    "p90": 571,
+    "max": 2048,
+    "mean": 283.5
+   },
+   "per_10k_chars": {
+    "tatweel": 26.26,
+    "diacritics": 28.76,
+    "presentation_forms": 0.0,
+    "invisible_or_nbsp": 1.11,
+    "alef_with_hamza_or_madda": 199.66,
+    "alef_maqsura_ى": 50.9913439762133,
+    "ta_marbuta_ة": 321.9262779097717,
+    "persian_letters": 0.0,
+    "arabic_indic_digits": 23.9,
+    "ascii_digits": 55.99,
+    "arabic_punctuation_،؛؟": 82.25306712239312,
+    "mixed_arabic_latin_words(suspicious)": 0.0,
+    "orphan_ال_tokens(swapped lam-alef proxy)": 0.0
+   },
+   "tatweel_share_of_characters_%": 0.26,
+   "exact_duplicate_records": 0,
+   "near_duplicate_pairs(>=0.9 shingle Jaccard)": 0,
+   "near_duplicate_examples": [],
+   "repeated_boilerplate_lines": [],
+   "metadata": {
+    "doc": 253,
+    "title": 253,
+    "page": 253,
+    "of": 253
+   },
+   "pii_pattern_hits(pages)": {
+    "email": 1,
+    "saudi_mobile": 0,
+    "national_id_with_label": 0,
+    "iban_sa": 0
+   }
+  },
+  "gastat": {
+   "documents": 3,
+   "records_pages": 122,
+   "characters": 54924,
+   "words": 8438,
+   "tokens_qwen3": 19794,
+   "tokens_per_word": 2.346,
+   "empty_or_tiny_records(<20 chars)": 0,
+   "arabic_letter_share_%": 98.42,
+   "page_length_chars": {
+    "min": 45,
+    "p10": 125,
+    "median": 293,
+    "p90": 935,
+    "max": 2317,
+    "mean": 449.2
+   },
+   "per_10k_chars": {
+    "tatweel": 1.27,
+    "diacritics": 46.79,
+    "presentation_forms": 0.36,
+    "invisible_or_nbsp": 0.0,
+    "alef_with_hamza_or_madda": 208.83,
+    "alef_maqsura_ى": 51.1616051270847,
+    "ta_marbuta_ة": 347.57118927973204,
+    "persian_letters": 0.0,
+    "arabic_indic_digits": 0.0,
+    "ascii_digits": 83.02,
+    "arabic_punctuation_،؛؟": 60.811302891267935,
+    "mixed_arabic_latin_words(suspicious)": 0.18,
+    "orphan_ال_tokens(swapped lam-alef proxy)": 0.18
+   },
+   "tatweel_share_of_characters_%": 0.01,
+   "exact_duplicate_records": 8,
+   "near_duplicate_pairs(>=0.9 shingle Jaccard)": 9,
+   "near_duplicate_examples": [
+    [
+     "gastat/methodology-hajj",
+     16,
+     "gastat/methodology-tourism-establishments",
+     46,
+     0.945
+    ],
+    [
+     "gastat/methodology-hajj",
+     16,
+     "gastat/methodology-umrah",
+     36,
+     0.945
+    ],
+    [
+     "gastat/methodology-hajj",
+     17,
+     "gastat/methodology-tourism-establishments",
+     47,
+     1.0
+    ]
+   ],
+   "repeated_boilerplate_lines": [],
+   "metadata": {
+    "doc": 122,
+    "title": 122,
+    "page": 122,
+    "of": 122
+   },
+   "pii_pattern_hits(pages)": {
+    "email": 3,
+    "saudi_mobile": 0,
+    "national_id_with_label": 0,
+    "iban_sa": 0
+   }
+  },
+  "law": {
+   "documents": 6,
+   "records_pages": 177,
+   "characters": 95632,
+   "words": 15705,
+   "tokens_qwen3": 35593,
+   "tokens_per_word": 2.266,
+   "empty_or_tiny_records(<20 chars)": 0,
+   "arabic_letter_share_%": 100.0,
+   "page_length_chars": {
+    "min": 71,
+    "p10": 123,
+    "median": 302,
+    "p90": 1254,
+    "max": 5135,
+    "mean": 539.3
+   },
+   "per_10k_chars": {
+    "tatweel": 16.52,
+    "diacritics": 39.84,
+    "presentation_forms": 0.0,
+    "invisible_or_nbsp": 0.0,
+    "alef_with_hamza_or_madda": 222.1,
+    "alef_maqsura_ى": 54.68880709385979,
+    "ta_marbuta_ة": 361.4898778651497,
+    "persian_letters": 0.0,
+    "arabic_indic_digits": 33.67,
+    "ascii_digits": 109.38,
+    "arabic_punctuation_،؛؟": 111.99180190731136,
+    "mixed_arabic_latin_words(suspicious)": 0.0,
+    "orphan_ال_tokens(swapped lam-alef proxy)": 0.0
+   },
+   "tatweel_share_of_characters_%": 0.17,
+   "exact_duplicate_records": 7,
+   "near_duplicate_pairs(>=0.9 shingle Jaccard)": 6,
+   "near_duplicate_examples": [
+    [
+     "law/accommodation-association",
+     7,
+     "law/travel-association",
+     7,
+     0.92
+    ],
+    [
+     "law/accommodation-association",
+     11,
+     "law/travel-association",
+     11,
+     1.0
+    ],
+    [
+     "law/accommodation-association",
+     12,
+     "law/travel-association",
+     12,
+     1.0
+    ]
+   ],
+   "repeated_boilerplate_lines": [],
+   "metadata": {
+    "doc": 177,
+    "title": 177,
+    "page": 177,
+    "of": 177
+   },
+   "pii_pattern_hits(pages)": {
+    "email": 0,
+    "saudi_mobile": 0,
+    "national_id_with_label": 0,
+    "iban_sa": 0
+   }
+  },
+  "methodologies": {
+   "documents": 1,
+   "records_pages": 8,
+   "characters": 4895,
+   "words": 738,
+   "tokens_qwen3": 1659,
+   "tokens_per_word": 2.248,
+   "empty_or_tiny_records(<20 chars)": 0,
+   "arabic_letter_share_%": 100.0,
+   "page_length_chars": {
+    "min": 226,
+    "p10": 226,
+    "median": 466,
+    "p90": 1130,
+    "max": 1130,
+    "mean": 611.0
+   },
+   "per_10k_chars": {
+    "tatweel": 0.0,
+    "diacritics": 49.03,
+    "presentation_forms": 0.0,
+    "invisible_or_nbsp": 0.0,
+    "alef_with_hamza_or_madda": 157.3,
+    "alef_maqsura_ى": 46.986721144024514,
+    "ta_marbuta_ة": 365.679264555669,
+    "persian_letters": 0.0,
+    "arabic_indic_digits": 0.0,
+    "ascii_digits": 0.0,
+    "arabic_punctuation_،؛؟": 61.287027579162405,
+    "mixed_arabic_latin_words(suspicious)": 0.0,
+    "orphan_ال_tokens(swapped lam-alef proxy)": 0.0
+   },
+   "tatweel_share_of_characters_%": 0.0,
+   "exact_duplicate_records": 0,
+   "near_duplicate_pairs(>=0.9 shingle Jaccard)": 0,
+   "near_duplicate_examples": [],
+   "repeated_boilerplate_lines": [],
+   "metadata": {
+    "doc": 8,
+    "title": 8,
+    "page": 8,
+    "of": 8
+   },
+   "pii_pattern_hits(pages)": {
+    "email": 0,
+    "saudi_mobile": 0,
+    "national_id_with_label": 0,
+    "iban_sa": 0
+   }
+  },
+  "news": {
+   "documents": 152,
+   "records_pages": 152,
+   "characters": 357622,
+   "words": 55892,
+   "tokens_qwen3": 126422,
+   "tokens_per_word": 2.262,
+   "empty_or_tiny_records(<20 chars)": 0,
+   "arabic_letter_share_%": 99.73,
+   "page_length_chars": {
+    "min": 224,
+    "p10": 1197,
+    "median": 2234,
+    "p90": 3627,
+    "max": 4997,
+    "mean": 2351.8
+   },
+   "per_10k_chars": {
+    "tatweel": 2.77,
+    "diacritics": 55.45,
+    "presentation_forms": 0.0,
+    "invisible_or_nbsp": 0.73,
+    "alef_with_hamza_or_madda": 168.56,
+    "alef_maqsura_ى": 59.00084446706298,
+    "ta_marbuta_ة": 377.5774421036737,
+    "persian_letters": 0.0,
+    "arabic_indic_digits": 1.79,
+    "ascii_digits": 119.26,
+    "arabic_punctuation_،؛؟": 90.34679074553578,
+    "mixed_arabic_latin_words(suspicious)": 0.08,
+    "orphan_ال_tokens(swapped lam-alef proxy)": 0.06
+   },
+   "tatweel_share_of_characters_%": 0.03,
+   "exact_duplicate_records": 1,
+   "near_duplicate_pairs(>=0.9 shingle Jaccard)": 1,
+   "near_duplicate_examples": [
+    [
+     "news/2023-12-04/3259",
+     1,
+     "news/2023-12-04/3235",
+     1,
+     1.0
+    ]
+   ],
+   "repeated_boilerplate_lines": [],
+   "metadata": {
+    "doc": 152,
+    "title": 152,
+    "page": 152,
+    "of": 152
+   },
+   "pii_pattern_hits(pages)": {
+    "email": 0,
+    "saudi_mobile": 0,
+    "national_id_with_label": 0,
+    "iban_sa": 0
+   }
+  }
+ },
+ "pages_pdf": {
+  "pdf": {
+   "documents": 8,
+   "records_pages": 159,
+   "characters": 139053,
+   "words": 19720,
+   "tokens_qwen3": 71046,
+   "tokens_per_word": 3.603,
+   "empty_or_tiny_records(<20 chars)": 5,
+   "arabic_letter_share_%": 99.77,
+   "page_length_chars": {
+    "min": 2,
+    "p10": 23,
+    "median": 1016,
+    "p90": 1613,
+    "max": 2143,
+    "mean": 873.6
+   },
+   "per_10k_chars": {
+    "tatweel": 1230.75,
+    "diacritics": 20.71,
+    "presentation_forms": 0.0,
+    "invisible_or_nbsp": 6.26,
+    "alef_with_hamza_or_madda": 151.02,
+    "alef_maqsura_ى": 34.51921209898384,
+    "ta_marbuta_ة": 293.55713289177504,
+    "persian_letters": 0.0,
+    "arabic_indic_digits": 0.07,
+    "ascii_digits": 141.82,
+    "arabic_punctuation_،؛؟": 54.29584403069333,
+    "mixed_arabic_latin_words(suspicious)": 8.05,
+    "orphan_ال_tokens(swapped lam-alef proxy)": 5.32
+   },
+   "tatweel_share_of_characters_%": 12.31,
+   "exact_duplicate_records": 21,
+   "near_duplicate_pairs(>=0.9 shingle Jaccard)": 0,
+   "near_duplicate_examples": [],
+   "repeated_boilerplate_lines": [],
+   "metadata": {
+    "doc": 159,
+    "title": 159,
+    "page": 159,
+    "of": 159
+   },
+   "pii_pattern_hits(pages)": {
+    "email": 0,
+    "saudi_mobile": 0,
+    "national_id_with_label": 0,
+    "iban_sa": 0
+   }
+  }
+ },
+ "chunks_web": {
+  "baseline": {
+   "chunks": 1569,
+   "chars_per_chunk": {
+    "min": 10,
+    "p10": 136,
+    "median": 417,
+    "p90": 575,
+    "max": 682,
+    "mean": 381.6
+   },
+   "tokens_per_chunk": {
+    "min": 4,
+    "p10": 49,
+    "median": 147,
+    "p90": 207,
+    "max": 400,
+    "mean": 137.6
+   },
+   "total_tokens": 215854,
+   "chunks_under_100_chars": 76,
+   "metadata_complete_%": 100.0
+  },
+  "mizan+repair_lam_alef": {
+   "chunks": 1565,
+   "chars_per_chunk": {
+    "min": 9,
+    "p10": 135,
+    "median": 415,
+    "p90": 574,
+    "max": 663,
+    "mean": 379.7
+   },
+   "tokens_per_chunk": {
+    "min": 4,
+    "p10": 49,
+    "median": 146,
+    "p90": 207,
+    "max": 303,
+    "mean": 136.8
+   },
+   "total_tokens": 214167,
+   "chunks_under_100_chars": 74,
+   "metadata_complete_%": 100.0
+  },
+  "mizan-lite+repair_lam_alef": {
+   "chunks": 1569,
+   "chars_per_chunk": {
+    "min": 10,
+    "p10": 136,
+    "median": 417,
+    "p90": 575,
+    "max": 682,
+    "mean": 381.3
+   },
+   "tokens_per_chunk": {
+    "min": 4,
+    "p10": 49,
+    "median": 147,
+    "p90": 206,
+    "max": 302,
+    "mean": 136.9
+   },
+   "total_tokens": 214742,
+   "chunks_under_100_chars": 76,
+   "metadata_complete_%": 100.0
+  },
+  "settings": {
+   "chunk_size_chars": 600,
+   "overlap_chars": 100,
+   "rule": "sentence based, never across a page"
+  }
+ },
+ "chunks_pdf": {
+  "baseline": {
+   "chunks": 358,
+   "chars_per_chunk": {
+    "min": 1,
+    "p10": 72,
+    "median": 453,
+    "p90": 579,
+    "max": 694,
+    "mean": 391.8
+   },
+   "tokens_per_chunk": {
+    "min": 1,
+    "p10": 27,
+    "median": 235,
+    "p90": 303,
+    "max": 333,
+    "mean": 203.1
+   },
+   "total_tokens": 72706,
+   "chunks_under_100_chars": 43,
+   "metadata_complete_%": 100.0
+  },
+  "mizan+repair_lam_alef": {
+   "chunks": 320,
+   "chars_per_chunk": {
+    "min": 1,
+    "p10": 32,
+    "median": 444,
+    "p90": 583,
+    "max": 692,
+    "mean": 379.7
+   },
+   "tokens_per_chunk": {
+    "min": 1,
+    "p10": 12,
+    "median": 169,
+    "p90": 224,
+    "max": 310,
+    "mean": 145.5
+   },
+   "total_tokens": 46567,
+   "chunks_under_100_chars": 44,
+   "metadata_complete_%": 100.0
+  },
+  "mizan-lite+repair_lam_alef": {
+   "chunks": 323,
+   "chars_per_chunk": {
+    "min": 1,
+    "p10": 34,
+    "median": 447,
+    "p90": 580,
+    "max": 669,
+    "mean": 382.2
+   },
+   "tokens_per_chunk": {
+    "min": 1,
+    "p10": 15,
+    "median": 178,
+    "p90": 236,
+    "max": 321,
+    "mean": 153.6
+   },
+   "total_tokens": 49619,
+   "chunks_under_100_chars": 44,
+   "metadata_complete_%": 100.0
+  },
+  "settings": {
+   "chunk_size_chars": 600,
+   "overlap_chars": 100,
+   "rule": "sentence based, never across a page"
+  }
+ },
+ "structure_web": {
+  "law_pages": 177,
+  "law_pages_starting_with_المادة": 171,
+  "law_pages_not_starting_with_المادة(preamble/other)": 6,
+  "faq_pairs_in_source": 256,
+  "faq_pages_indexed(duplicate answers merged)": 253,
+  "faq_question_text_indexed": false,
+  "news_items": 152
+ }
+}

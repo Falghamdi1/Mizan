@@ -1,0 +1,657 @@
+{
+ "A_tokenizers": {
+  "checked": true,
+  "qwen3_embedding_vs_qwen3_4b_instruct": {
+   "identical_vocabulary": true,
+   "texts_tokenized_identically": "70/70"
+  },
+  "e5_small_tokens_per_qwen3_token": 0.807,
+  "meaning": "retrieved_tokens (Qwen3-Embedding tokenizer) equals the generator's token count for the same text only if the vocabularies match; e5-small uses a different tokenizer, so its token counts are not comparable with the generator's"
+ },
+ "B_documents": {
+  "pdf (8 regulations)": {
+   "Standard": {
+    "characters": 136869,
+    "words": 19720,
+    "tokens": 70331,
+    "tokens_per_word": 3.566
+   },
+   "Mizan-full": {
+    "characters": 118974,
+    "words": 19720,
+    "tokens": 46789,
+    "tokens_per_word": 2.373
+   },
+   "Mizan-lite": {
+    "characters": 119668,
+    "words": 19720,
+    "tokens": 49250,
+    "tokens_per_word": 2.497
+   },
+   "as_extracted": {
+    "characters": 139053,
+    "words": 19720,
+    "tokens": 71046,
+    "tokens_per_word": 3.603
+   },
+   "tokens_caused_by_tatweel": {
+    "tokens": 21109,
+    "share_of_tokens_%": 29.7
+   }
+  },
+  "web (739 records)": {
+   "Standard": {
+    "characters": 592651,
+    "words": 93741,
+    "tokens": 212794,
+    "tokens_per_word": 2.27
+   },
+   "Mizan-full": {
+    "characters": 589300,
+    "words": 93732,
+    "tokens": 211379,
+    "tokens_per_word": 2.255
+   },
+   "Mizan-lite": {
+    "characters": 592182,
+    "words": 93732,
+    "tokens": 211698,
+    "tokens_per_word": 2.259
+   },
+   "as_extracted": {
+    "characters": 592651,
+    "words": 93741,
+    "tokens": 212794,
+    "tokens_per_word": 2.27
+   },
+   "tokens_caused_by_tatweel": {
+    "tokens": 469,
+    "share_of_tokens_%": 0.2
+   }
+  }
+ },
+ "B_preprocessing_time": {
+  "seconds_for_the_PDF_corpus_median_of_3": {
+   "Standard": 0.008,
+   "Mizan-full": 0.046,
+   "Mizan-lite": 0.024
+  },
+  "note": "pure Python text processing on one CPU; negligible next to embedding and generation"
+ },
+ "C_retrieval": {
+  "e5-small / pdf": {
+   "index_tokens": {
+    "Standard": 64464,
+    "Mizan-full": 37234,
+    "Mizan-lite": 37698
+   },
+   "chunks": {
+    "Standard": 358,
+    "Mizan-full": 320,
+    "Mizan-lite": 323
+   },
+   "retrieved_tokens_per_query_Mizan-full_vs_Standard": {
+    "n": 77,
+    "mean_base": 844.545,
+    "diff": -268.234,
+    "ci": [
+     -296.61,
+     -239.468
+    ],
+    "pct_change": -31.8
+   },
+   "questions_with_fewer_tokens_Mizan-full_%": 96.1,
+   "hit@4_Mizan-full_vs_Standard": {
+    "n": 77,
+    "mean_base": 0.312,
+    "diff": 0.234,
+    "ci": [
+     0.13,
+     0.351
+    ],
+    "pct_change": 75.0
+   },
+   "retrieved_tokens_per_query_Mizan-lite_vs_Standard": {
+    "n": 77,
+    "mean_base": 844.545,
+    "diff": -257.584,
+    "ci": [
+     -286.338,
+     -229.494
+    ],
+    "pct_change": -30.5
+   },
+   "questions_with_fewer_tokens_Mizan-lite_%": 96.1,
+   "hit@4_Mizan-lite_vs_Standard": {
+    "n": 77,
+    "mean_base": 0.312,
+    "diff": 0.234,
+    "ci": [
+     0.13,
+     0.351
+    ],
+    "pct_change": 75.0
+   },
+   "by_gold_document_lite_vs_Standard": {
+    "Hospitality-Facilities-Regulations-Ar-V012.pdf": {
+     "n": 22,
+     "standard_mean": 835,
+     "lite_mean": 589,
+     "pct_change": -29.5
+    },
+    "Management-of-Hospitality-Facilities-Regulations-Ar-V012.pdf": {
+     "n": 12,
+     "standard_mean": 843,
+     "lite_mean": 588,
+     "pct_change": -30.2
+    },
+    "Management-of-Hospitality-Facilities-Regulations-service-directory-Ar-V012.pdf": {
+     "n": 2,
+     "standard_mean": 750,
+     "lite_mean": 571,
+     "pct_change": -23.8
+    },
+    "Tour-Guide-Regulations-Ar-V012.pdf": {
+     "n": 4,
+     "standard_mean": 851,
+     "lite_mean": 564,
+     "pct_change": -33.7
+    },
+    "Tourism-Consultation-Regulations-Ar-V012.pdf": {
+     "n": 8,
+     "standard_mean": 830,
+     "lite_mean": 580,
+     "pct_change": -30.2
+    },
+    "Tourist-Visa-Regulations-Ar-V012.pdf": {
+     "n": 3,
+     "standard_mean": 915,
+     "lite_mean": 585,
+     "pct_change": -36.1
+    },
+    "Travel-and-Tourism-Services-Regulations-Ar-V012.pdf": {
+     "n": 23,
+     "standard_mean": 863,
+     "lite_mean": 594,
+     "pct_change": -31.2
+    },
+    "Travel-and-Tourism-Services-Regulations-service-directory-Ar-V014.pdf": {
+     "n": 3,
+     "standard_mean": 804,
+     "lite_mean": 581,
+     "pct_change": -27.7
+    }
+   }
+  },
+  "e5-small / web": {
+   "index_tokens": {
+    "Standard": 166964,
+    "Mizan-full": 164864,
+    "Mizan-lite": 166109
+   },
+   "chunks": {
+    "Standard": 1569,
+    "Mizan-full": 1565,
+    "Mizan-lite": 1569
+   },
+   "retrieved_tokens_per_query_Mizan-full_vs_Standard": {
+    "n": 250,
+    "mean_base": 408.276,
+    "diff": 9.192,
+    "ci": [
+     0.596,
+     18.176
+    ],
+    "pct_change": 2.3
+   },
+   "questions_with_fewer_tokens_Mizan-full_%": 47.6,
+   "hit@4_Mizan-full_vs_Standard": {
+    "n": 250,
+    "mean_base": 0.504,
+    "diff": -0.004,
+    "ci": [
+     -0.032,
+     0.024
+    ],
+    "pct_change": -0.8
+   },
+   "retrieved_tokens_per_query_Mizan-lite_vs_Standard": {
+    "n": 250,
+    "mean_base": 408.276,
+    "diff": -1.236,
+    "ci": [
+     -3.7,
+     1.212
+    ],
+    "pct_change": -0.3
+   },
+   "questions_with_fewer_tokens_Mizan-lite_%": 34.8,
+   "hit@4_Mizan-lite_vs_Standard": {
+    "n": 250,
+    "mean_base": 0.504,
+    "diff": 0.012,
+    "ci": [
+     0.0,
+     0.028
+    ],
+    "pct_change": 2.4
+   }
+  },
+  "Qwen3-Embedding-0.6B / pdf": {
+   "index_tokens": {
+    "Standard": 72706,
+    "Mizan-full": 46567,
+    "Mizan-lite": 49619
+   },
+   "chunks": {
+    "Standard": 358,
+    "Mizan-full": 320,
+    "Mizan-lite": 323
+   },
+   "retrieved_tokens_per_query_Mizan-full_vs_Standard": {
+    "n": 77,
+    "mean_base": 1021.13,
+    "diff": -278.948,
+    "ci": [
+     -303.351,
+     -252.532
+    ],
+    "pct_change": -27.3
+   },
+   "questions_with_fewer_tokens_Mizan-full_%": 97.4,
+   "hit@4_Mizan-full_vs_Standard": {
+    "n": 77,
+    "mean_base": 0.623,
+    "diff": 0.013,
+    "ci": [
+     -0.091,
+     0.117
+    ],
+    "pct_change": 2.1
+   },
+   "retrieved_tokens_per_query_Mizan-lite_vs_Standard": {
+    "n": 77,
+    "mean_base": 1021.13,
+    "diff": -232.325,
+    "ci": [
+     -258.701,
+     -205.013
+    ],
+    "pct_change": -22.8
+   },
+   "questions_with_fewer_tokens_Mizan-lite_%": 94.8,
+   "hit@4_Mizan-lite_vs_Standard": {
+    "n": 77,
+    "mean_base": 0.623,
+    "diff": 0.0,
+    "ci": [
+     -0.104,
+     0.104
+    ],
+    "pct_change": 0.0
+   },
+   "by_gold_document_lite_vs_Standard": {
+    "Hospitality-Facilities-Regulations-Ar-V012.pdf": {
+     "n": 22,
+     "standard_mean": 1054,
+     "lite_mean": 756,
+     "pct_change": -28.3
+    },
+    "Management-of-Hospitality-Facilities-Regulations-Ar-V012.pdf": {
+     "n": 12,
+     "standard_mean": 1031,
+     "lite_mean": 795,
+     "pct_change": -22.9
+    },
+    "Management-of-Hospitality-Facilities-Regulations-service-directory-Ar-V012.pdf": {
+     "n": 2,
+     "standard_mean": 948,
+     "lite_mean": 757,
+     "pct_change": -20.2
+    },
+    "Tour-Guide-Regulations-Ar-V012.pdf": {
+     "n": 4,
+     "standard_mean": 1019,
+     "lite_mean": 858,
+     "pct_change": -15.8
+    },
+    "Tourism-Consultation-Regulations-Ar-V012.pdf": {
+     "n": 8,
+     "standard_mean": 1022,
+     "lite_mean": 796,
+     "pct_change": -22.2
+    },
+    "Tourist-Visa-Regulations-Ar-V012.pdf": {
+     "n": 3,
+     "standard_mean": 1027,
+     "lite_mean": 876,
+     "pct_change": -14.6
+    },
+    "Travel-and-Tourism-Services-Regulations-Ar-V012.pdf": {
+     "n": 23,
+     "standard_mean": 993,
+     "lite_mean": 804,
+     "pct_change": -19.0
+    },
+    "Travel-and-Tourism-Services-Regulations-service-directory-Ar-V014.pdf": {
+     "n": 3,
+     "standard_mean": 1004,
+     "lite_mean": 713,
+     "pct_change": -29.0
+    }
+   }
+  },
+  "Qwen3-Embedding-0.6B / web": {
+   "index_tokens": {
+    "Standard": 215854,
+    "Mizan-full": 214167,
+    "Mizan-lite": 214742
+   },
+   "chunks": {
+    "Standard": 1569,
+    "Mizan-full": 1565,
+    "Mizan-lite": 1569
+   },
+   "retrieved_tokens_per_query_Mizan-full_vs_Standard": {
+    "n": 250,
+    "mean_base": 524.48,
+    "diff": -0.32,
+    "ci": [
+     -11.82,
+     11.02
+    ],
+    "pct_change": -0.1
+   },
+   "questions_with_fewer_tokens_Mizan-full_%": 46.0,
+   "hit@4_Mizan-full_vs_Standard": {
+    "n": 250,
+    "mean_base": 0.616,
+    "diff": -0.048,
+    "ci": [
+     -0.08,
+     -0.016
+    ],
+    "pct_change": -7.8
+   },
+   "retrieved_tokens_per_query_Mizan-lite_vs_Standard": {
+    "n": 250,
+    "mean_base": 524.48,
+    "diff": -0.992,
+    "ci": [
+     -4.372,
+     2.44
+    ],
+    "pct_change": -0.2
+   },
+   "questions_with_fewer_tokens_Mizan-lite_%": 33.6,
+   "hit@4_Mizan-lite_vs_Standard": {
+    "n": 250,
+    "mean_base": 0.616,
+    "diff": 0.004,
+    "ci": [
+     -0.008,
+     0.02
+    ],
+    "pct_change": 0.6
+   }
+  },
+  "Qwen3-Embedding-4B / pdf": {
+   "index_tokens": {
+    "Standard": 72706,
+    "Mizan-full": 46567,
+    "Mizan-lite": 49619
+   },
+   "chunks": {
+    "Standard": 358,
+    "Mizan-full": 320,
+    "Mizan-lite": 323
+   },
+   "retrieved_tokens_per_query_Mizan-full_vs_Standard": {
+    "n": 77,
+    "mean_base": 1020.442,
+    "diff": -277.013,
+    "ci": [
+     -305.571,
+     -247.481
+    ],
+    "pct_change": -27.1
+   },
+   "questions_with_fewer_tokens_Mizan-full_%": 100.0,
+   "hit@4_Mizan-full_vs_Standard": {
+    "n": 77,
+    "mean_base": 0.701,
+    "diff": -0.026,
+    "ci": [
+     -0.117,
+     0.065
+    ],
+    "pct_change": -3.7
+   },
+   "retrieved_tokens_per_query_Mizan-lite_vs_Standard": {
+    "n": 77,
+    "mean_base": 1020.442,
+    "diff": -236.338,
+    "ci": [
+     -266.234,
+     -206.221
+    ],
+    "pct_change": -23.2
+   },
+   "questions_with_fewer_tokens_Mizan-lite_%": 94.8,
+   "hit@4_Mizan-lite_vs_Standard": {
+    "n": 77,
+    "mean_base": 0.701,
+    "diff": -0.039,
+    "ci": [
+     -0.13,
+     0.065
+    ],
+    "pct_change": -5.6
+   },
+   "by_gold_document_lite_vs_Standard": {
+    "Hospitality-Facilities-Regulations-Ar-V012.pdf": {
+     "n": 22,
+     "standard_mean": 1047,
+     "lite_mean": 775,
+     "pct_change": -26.0
+    },
+    "Management-of-Hospitality-Facilities-Regulations-Ar-V012.pdf": {
+     "n": 12,
+     "standard_mean": 1027,
+     "lite_mean": 782,
+     "pct_change": -23.8
+    },
+    "Management-of-Hospitality-Facilities-Regulations-service-directory-Ar-V012.pdf": {
+     "n": 2,
+     "standard_mean": 918,
+     "lite_mean": 746,
+     "pct_change": -18.8
+    },
+    "Tour-Guide-Regulations-Ar-V012.pdf": {
+     "n": 4,
+     "standard_mean": 1016,
+     "lite_mean": 872,
+     "pct_change": -14.2
+    },
+    "Tourism-Consultation-Regulations-Ar-V012.pdf": {
+     "n": 8,
+     "standard_mean": 1044,
+     "lite_mean": 766,
+     "pct_change": -26.7
+    },
+    "Tourist-Visa-Regulations-Ar-V012.pdf": {
+     "n": 3,
+     "standard_mean": 990,
+     "lite_mean": 848,
+     "pct_change": -14.3
+    },
+    "Travel-and-Tourism-Services-Regulations-Ar-V012.pdf": {
+     "n": 23,
+     "standard_mean": 1001,
+     "lite_mean": 793,
+     "pct_change": -20.8
+    },
+    "Travel-and-Tourism-Services-Regulations-service-directory-Ar-V014.pdf": {
+     "n": 3,
+     "standard_mean": 985,
+     "lite_mean": 684,
+     "pct_change": -30.5
+    }
+   }
+  },
+  "Qwen3-Embedding-4B / web": {
+   "index_tokens": {
+    "Standard": 215854,
+    "Mizan-full": 214167,
+    "Mizan-lite": 214742
+   },
+   "chunks": {
+    "Standard": 1569,
+    "Mizan-full": 1565,
+    "Mizan-lite": 1569
+   },
+   "retrieved_tokens_per_query_Mizan-full_vs_Standard": {
+    "n": 250,
+    "mean_base": 519.436,
+    "diff": 1.816,
+    "ci": [
+     -7.756,
+     11.416
+    ],
+    "pct_change": 0.3
+   },
+   "questions_with_fewer_tokens_Mizan-full_%": 42.0,
+   "hit@4_Mizan-full_vs_Standard": {
+    "n": 250,
+    "mean_base": 0.636,
+    "diff": -0.04,
+    "ci": [
+     -0.072,
+     -0.008
+    ],
+    "pct_change": -6.3
+   },
+   "retrieved_tokens_per_query_Mizan-lite_vs_Standard": {
+    "n": 250,
+    "mean_base": 519.436,
+    "diff": -0.212,
+    "ci": [
+     -3.776,
+     3.356
+    ],
+    "pct_change": -0.0
+   },
+   "questions_with_fewer_tokens_Mizan-lite_%": 26.8,
+   "hit@4_Mizan-lite_vs_Standard": {
+    "n": 250,
+    "mean_base": 0.636,
+    "diff": 0.008,
+    "ci": [
+     -0.008,
+     0.024
+    ],
+    "pct_change": 1.3
+   }
+  }
+ },
+ "D_generation": {
+  "file": "eval-20261007-212624.json",
+  "generator": "ollama:qwen3:4b-instruct-2507-q4_K_M",
+  "embedder": "Qwen/Qwen3-Embedding-0.6B",
+  "reranker": "none",
+  "adapter": "none",
+  "n_questions": 51,
+  "LLM input tokens (generator usage)": {
+   "n": 51,
+   "mean_base": 1183.314,
+   "diff": -228.333,
+   "ci": [
+    -274.647,
+    -179.255
+   ],
+   "pct_change": -19.3
+  },
+  "LLM output tokens": {
+   "n": 51,
+   "mean_base": 76.804,
+   "diff": -1.275,
+   "ci": [
+    -14.824,
+    10.627
+   ],
+   "pct_change": -1.7
+  },
+  "retrieved-context tokens (embedding tokenizer)": {
+   "n": 51,
+   "mean_base": 925.235,
+   "diff": -228.137,
+   "ci": [
+    -274.431,
+    -179.098
+   ],
+   "pct_change": -24.7
+  },
+  "LLM latency s": {
+   "n": 51,
+   "mean_base": 6.316,
+   "diff": -0.334,
+   "ci": [
+    -0.959,
+    0.212
+   ],
+   "pct_change": -5.3
+  },
+  "retrieval latency s": {
+   "n": 51,
+   "mean_base": 0.078,
+   "diff": -0.0,
+   "ci": [
+    -0.007,
+    0.006
+   ],
+   "pct_change": -0.4
+  },
+  "end-to-end s": {
+   "n": 51,
+   "mean_base": 6.394,
+   "diff": -0.335,
+   "ci": [
+    -0.959,
+    0.213
+   ],
+   "pct_change": -5.2
+  },
+  "answer keyword coverage": {
+   "n": 45,
+   "mean_base": 0.578,
+   "diff": 0.011,
+   "ci": [
+    -0.133,
+    0.156
+   ],
+   "pct_change": 1.9
+  },
+  "hit@4": {
+   "n": 45,
+   "mean_base": 0.533,
+   "diff": 0.089,
+   "ci": [
+    -0.089,
+    0.267
+   ],
+   "pct_change": 16.7
+  },
+  "input_tokens_vs_retrieved_tokens": {
+   "n": 102,
+   "slope": 1.007,
+   "intercept": 252.1,
+   "pearson_r": 0.999,
+   "mean_share_of_input_that_is_retrieved_context_%": 74.9
+  },
+  "input_tokens_vs_llm_latency": {
+   "n": 100,
+   "pearson_r": 0.244,
+   "note": "uncached answers only; latency also depends on output length and GPU memory contention"
+  }
+ }
+}

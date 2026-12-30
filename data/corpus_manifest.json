@@ -1,0 +1,54 @@
+{
+ "source": "Saudi Ministry of Tourism, policies and regulations portal (public documents)",
+ "downloaded": "2026-10-07",
+ "files": [
+  {
+   "file": "Hospitality-Facilities-Regulations-Ar-V012.pdf",
+   "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Hospitality-Facilities-Regulations-Ar-V012.pdf",
+   "bytes": 16878433,
+   "sha256": "aa2b9ae8876ac64c0b886e20e7e27994597971dce1378eccec21a680de6be456"
+  },
+  {
+   "file": "Management-of-Hospitality-Facilities-Regulations-Ar-V012.pdf",
+   "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Management-of-Hospitality-Facilities-Regulations-Ar-V012.pdf",
+   "bytes": 10733103,
+   "sha256": "6b8307415d10c2ebaa75f22ad758c9851768efdee11d13938dab58220a8cc42c"
+  },
+  {
+   "file": "Management-of-Hospitality-Facilities-Regulations-service-directory-Ar-V012.pdf",
+   "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/services-directory/Management-of-Hospitality-Facilities-Regulations-service-directory-Ar-V012.pdf",
+   "bytes": 848219,
+   "sha256": "3ac07d17f35a88b9da6b89fdafdebaab24b1cd7f3bb85882690c1733ca26e777"
+  },
+  {
+   "file": "Tour-Guide-Regulations-Ar-V012.pdf",
+   "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Tour-Guide-Regulations-Ar-V012.pdf",
+   "bytes": 11603446,
+   "sha256": "a36b47bdbabf01a409f23488b2716aeef4754048cd2ad12271852d533fe95b50"
+  },
+  {
+   "file": "Tourism-Consultation-Regulations-Ar-V012.pdf",
+   "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Tourism-Consultation-Regulations-Ar-V012.pdf",
+   "bytes": 10177727,
+   "sha256": "2819496732bdc829728e1579f94d8225787909c6135f08e27972560f6a81c4d7"
+  },
+  {
+   "file": "Tourist-Visa-Regulations-Ar-V012.pdf",
+   "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Tourist-Visa-Regulations-Ar-V012.pdf",
+   "bytes": 1441315,
+   "sha256": "e9f5b73f1574e96cdf62fc2ed456edc171c7ce7a7858eac2f61813435c26674d"
+  },
+  {
+   "file": "Travel-and-Tourism-Services-Regulations-Ar-V012.pdf",
+   "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Travel-and-Tourism-Services-Regulations-Ar-V012.pdf",
+   "bytes": 13520207,
+   "sha256": "e861c7e9818ebbb913dcc0e174e380d1d1b7086fd53c47be09e1b1657e5c6996"
+  },
+  {
+   "file": "Travel-and-Tourism-Services-Regulations-service-directory-Ar-V014.pdf",
+   "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/services-directory/Travel-and-Tourism-Services-Regulations-service-directory-Ar-V014.pdf",
+   "bytes": 2009157,
+   "sha256": "597e011496581e8878d28f67a92763e936d7a8b5b2e2795fa919e579dbf154e2"
+  }
+ ]
+}

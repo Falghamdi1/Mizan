@@ -1,0 +1,138 @@
+{
+ "_about": "Audio repair of the 2026-10-14 narration (2026-10-15). Times are seconds in the raw take (video/narration/takes/<id>.wav, 24 kHz) from the start of the take. For each listed chunk the audio is kept up to `cut`, faded out (`fade`, 50 ms by default; shorter where the artifact starts within that window) and replaced by digital silence of the same length, so no line changes length or timing. Every chunk also gets a 5 ms fade-in and 15 ms fade-out at its edges. Cut points were placed by eye on zoomed spectrograms (video/audit/chunks/, video/audit/zoom1.png), after the end of the last word and its natural decay, before the artifact. Video time = line start + take time / 1.35.",
+ "cuts": [
+  {
+   "line": "a1",
+   "chunk": 0,
+   "cut": 4.32,
+   "artifact": "click at 4.58 s and ~0.8 s of low-level noise after «السياحة»",
+   "fade": 0.05
+  },
+  {
+   "line": "a2",
+   "chunk": 0,
+   "cut": 6.24,
+   "artifact": "0.6 s of hum after «ال تزيد»",
+   "fade": 0.05
+  },
+  {
+   "line": "a2",
+   "chunk": 1,
+   "cut": 8.15,
+   "artifact": "garble with bursts at 8.85-8.95 s and a hard stop at 9.52 s after «النفي»",
+   "fade": 0.05
+  },
+  {
+   "line": "a3",
+   "chunk": 0,
+   "cut": 4.35,
+   "artifact": "0.8 s of hum after «الرموز», ending in a hard stop",
+   "fade": 0.05
+  },
+  {
+   "line": "b1",
+   "chunk": 0,
+   "cut": 7.84,
+   "artifact": "burst at 7.95 s and noise after «السياحة»",
+   "fade": 0.05
+  },
+  {
+   "line": "b2",
+   "chunk": 1,
+   "cut": 7.7,
+   "artifact": "burst at 7.92 s and a 2-3 kHz hum after «العربي»",
+   "fade": 0.05
+  },
+  {
+   "line": "c1",
+   "chunk": 0,
+   "cut": 2.42,
+   "artifact": "click at 2.50 s and 1.6 s of garble after «فقط»",
+   "fade": 0.04
+  },
+  {
+   "line": "c1",
+   "chunk": 1,
+   "cut": 7.79,
+   "artifact": "noise and a click at 8.73 s after «الاستخراج»",
+   "fade": 0.05
+  },
+  {
+   "line": "c2",
+   "chunk": 0,
+   "cut": 7.36,
+   "artifact": "loud broadband noise burst (up to 0.4 amplitude) after «مقطعًا»",
+   "fade": 0.05
+  },
+  {
+   "line": "c2",
+   "chunk": 1,
+   "cut": 13.52,
+   "artifact": "1.6 s of hum after «منها», ending in a hard stop",
+   "fade": 0.05
+  },
+  {
+   "line": "c3",
+   "chunk": 0,
+   "cut": 4.8,
+   "artifact": "hum, a hiss band and a click at 5.75 s after «يعتذر»",
+   "fade": 0.05
+  },
+  {
+   "line": "d1",
+   "chunk": 0,
+   "cut": 3.76,
+   "artifact": "clicks at 3.85 and 3.95 s (0.7 amplitude) and a loud burst at 5.0 s after «التصنيف؟»",
+   "fade": 0.03
+  },
+  {
+   "line": "d2",
+   "chunk": 0,
+   "cut": 5.18,
+   "artifact": "low hum after «أخرى», ending in a hard stop",
+   "fade": 0.05
+  },
+  {
+   "line": "d2",
+   "chunk": 1,
+   "cut": 11.66,
+   "artifact": "0.7 s drone at 2 kHz after «يومًا», ending in a hard stop",
+   "fade": 0.05
+  },
+  {
+   "line": "e1",
+   "chunk": 0,
+   "cut": 6.64,
+   "artifact": "click at 6.68 s and hum after «عرضه»",
+   "fade": 0.02
+  },
+  {
+   "line": "f2",
+   "chunk": 0,
+   "cut": 9.83,
+   "fade": 0.012,
+   "artifact": "spike at 9.86 s after «وستّين» (short fade so it ends before the spike)"
+  },
+  {
+   "line": "f4",
+   "chunk": 0,
+   "cut": 3.92,
+   "artifact": "pop at 4.0 s and noise after «الثلث»",
+   "fade": 0.04
+  },
+  {
+   "line": "g1",
+   "chunk": 0,
+   "cut": 6.52,
+   "artifact": "loud periodic buzz from 6.95 s after «يسلم»",
+   "fade": 0.05
+  },
+  {
+   "line": "g2",
+   "chunk": 0,
+   "cut": 2.92,
+   "artifact": "3 s of drone and buzz after «نفترض», ending in a hard stop at 0.85 of full level",
+   "fade": 0.05
+  }
+ ]
+}

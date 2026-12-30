@@ -1,0 +1,475 @@
+{
+ "duration": 139.682,
+ "tempo": 1.35,
+ "lines": [
+  {
+   "id": "a1",
+   "scene": "hook",
+   "start": 0.8,
+   "end": 4.976,
+   "take": "a1.wav",
+   "pauses": [
+    1.416,
+    3.253,
+    3.583
+   ],
+   "cer": 0.0,
+   "ar": "هذا سطرٌ حقيقيٌّ من لائحةٍ لوزارة السياحة.",
+   "en": "This is a real line from a Ministry of Tourism regulation."
+  },
+  {
+   "id": "a2",
+   "scene": "hook",
+   "start": 5.256,
+   "end": 12.518,
+   "take": "a2.wav",
+   "pauses": [
+    1.438,
+    3.126,
+    3.736,
+    4.938
+   ],
+   "cer": 0.0,
+   "ar": "وهكذا يصل إلى النموذج بعد استخراجه من ملف PDF: «لا تزيد» صارت «ال تزيد»، فضاع النفي.",
+   "en": "This is how the model receives it after PDF extraction: “does not exceed” turned into “al tazid”, and the negation is gone."
+  },
+  {
+   "id": "a3",
+   "scene": "hook",
+   "start": 13.198,
+   "end": 17.259,
+   "take": "a3.wav",
+   "pauses": [
+    1.438,
+    3.296
+   ],
+   "cer": 0.0,
+   "ar": "وحروف التطويل وحدها تملأ قرابة ثلث الرموز.",
+   "en": "Stretched kashida letters alone fill almost a third of the tokens."
+  },
+  {
+   "id": "b1",
+   "scene": "reveal",
+   "start": 18.739,
+   "end": 25.392,
+   "take": "b1.wav",
+   "pauses": [
+    1.037,
+    3.785
+   ],
+   "cer": 0.016,
+   "ar": "بنينا «ميزان»: نظامَ ذكاءٍ اصطناعيٍّ توليديٍّ متكاملًا، يجيب من وثائق لوائح السياحة.",
+   "en": "We built Mizan: a complete Gen AI system that answers from tourism regulations."
+  },
+  {
+   "id": "b2",
+   "scene": "reveal",
+   "start": 25.672,
+   "end": 32.296,
+   "take": "b2.wav",
+   "pauses": [
+    1.407,
+    3.198,
+    4.33
+   ],
+   "cer": 0.0,
+   "ar": "وبنيناه مرتين بالوثائق والنماذج نفسها، والفرق الوحيد: معالجة النص العربي.",
+   "en": "We built it twice, with the same documents and models. The only difference: how the Arabic text is processed."
+  },
+  {
+   "id": "c1",
+   "scene": "pipeline",
+   "start": 33.476,
+   "end": 40.184,
+   "take": "c1.wav",
+   "pauses": [
+    1.91,
+    2.323,
+    3.151,
+    4.398,
+    6.005
+   ],
+   "cer": 0.0,
+   "ar": "القياسي ينظّف المسافات فقط، أما ميزان-لايت فيُصلح تلف الاستخراج.",
+   "en": "Standard only cleans whitespace. Mizan-lite repairs the extraction damage."
+  },
+  {
+   "id": "c2",
+   "scene": "pipeline",
+   "start": 40.464,
+   "end": 51.694,
+   "take": "c2.wav",
+   "pauses": [
+    1.423,
+    3.696,
+    5.562,
+    6.293,
+    8.762,
+    10.201
+   ],
+   "cer": 0.0,
+   "ar": "ثم يتطابق المساران: نموذج تضمين يجد عشرين مقطعًا، ومُعيد ترتيب يختار أربعة، والنموذج الأساسي Qwen3-4B يكتب الإجابة منها،",
+   "en": "From there the paths are identical: an embedding model finds 20 passages, a reranker keeps 4, and the base model, Qwen3-4B, writes the answer from them,"
+  },
+  {
+   "id": "c3",
+   "scene": "pipeline",
+   "start": 51.974,
+   "end": 56.473,
+   "take": "c3.wav",
+   "pauses": [
+    1.276,
+    2.7,
+    3.677,
+    4.099
+   ],
+   "cer": 0.0,
+   "ar": "بموجِّهٍ صمّمناه كي يستشهد بالصفحة أو يعتذر.",
+   "en": "with a prompt we designed so that it cites the page or declines."
+  },
+  {
+   "id": "d1",
+   "scene": "demo",
+   "start": 58.353,
+   "end": 62.443,
+   "take": "d1.wav",
+   "pauses": [
+    0.861,
+    2.761,
+    3.156,
+    3.552
+   ],
+   "cer": 0.0,
+   "ar": "نسأل ميزان: متى يطلب المرفق شهادة التصنيف؟",
+   "en": "We ask Mizan: when must a facility request its classification certificate?"
+  },
+  {
+   "id": "d2",
+   "scene": "demo",
+   "start": 63.823,
+   "end": 73.375,
+   "take": "d2.wav",
+   "pauses": [
+    1.488,
+    2.804,
+    4.15,
+    5.787,
+    7.284
+   ],
+   "cer": 0.0,
+   "ar": "القياسي لم يجد الدليل، فأجاب بستين يومًا من لائحةٍ أخرى. أما ميزان-لايت فوجد الصفحة الصحيحة: مئةٌ وثمانون يومًا.",
+   "en": "Standard missed the evidence and answered 60 days, from another regulation. Mizan-lite found the right page: 180 days."
+  },
+  {
+   "id": "e1",
+   "scene": "insights",
+   "start": 75.155,
+   "end": 80.814,
+   "take": "e1.wav",
+   "pauses": [
+    1.922,
+    3.394
+   ],
+   "cer": 0.0,
+   "ar": "ثم يشرح Mizan Insights الفرق بحقائق يحسبها الكود، ويُفحص الشرح قبل عرضه.",
+   "en": "Then Mizan Insights explains the difference from facts computed by code, and the explanation is checked before it is shown."
+  },
+  {
+   "id": "e2",
+   "scene": "insights",
+   "start": 81.094,
+   "end": 85.906,
+   "take": "e2.wav",
+   "pauses": [
+    2.451
+   ],
+   "cer": 0.0,
+   "ar": "هنا وجد ميزان-لايت وحده الدليل، لكنه لا يحكم من سؤالٍ واحد.",
+   "en": "Here only Mizan-lite found the evidence, but it won't judge from a single question."
+  },
+  {
+   "id": "f1",
+   "scene": "results",
+   "start": 89.286,
+   "end": 92.993,
+   "take": "f1.wav",
+   "pauses": [],
+   "cer": 0.0,
+   "ar": "ثم اختبرناه على ٢٦٦ سؤالًا مغلقًا.",
+   "en": "Then we tested it on 266 blind questions."
+  },
+  {
+   "id": "f2",
+   "scene": "results",
+   "start": 93.673,
+   "end": 103.585,
+   "take": "f2.wav",
+   "pauses": [
+    1.409,
+    2.799,
+    5.494,
+    7.409
+   ],
+   "cer": 0.133,
+   "ar": "في ملفات PDF وجد ميزان-لايت الدليل الصحيح في ٨٠٪ من الأسئلة مقابل ٦٨٪، ويضيق الفرق مع عناوين اللوائح.",
+   "en": "On PDFs, Mizan-lite found the right evidence for 80% of questions, against 68%; the gap narrows when regulation titles are added."
+  },
+  {
+   "id": "f3",
+   "scene": "results",
+   "start": 104.265,
+   "end": 106.567,
+   "take": "f3.wav",
+   "pauses": [
+    1.482
+   ],
+   "cer": 0.0,
+   "ar": "وعلى نصوص الويب السليمة: لا فرق.",
+   "en": "On clean web text: no difference."
+  },
+  {
+   "id": "f4",
+   "scene": "results",
+   "start": 107.247,
+   "end": 110.71,
+   "take": "f4.wav",
+   "pauses": [
+    1.636
+   ],
+   "cer": 0.0,
+   "ar": "وفهرس ملفات PDF أصغر بنحو الثلث.",
+   "en": "And the PDF index is about a third smaller."
+  },
+  {
+   "id": "f5",
+   "scene": "results",
+   "start": 112.59,
+   "end": 118.496,
+   "take": "f5.wav",
+   "pauses": [
+    1.572,
+    2.923,
+    4.11
+   ],
+   "cer": 0.0,
+   "ar": "وفي التقييم البشري الأعمى: لا خسارة على الويب، وفرق PDF غير مميّز إحصائيًّا.",
+   "en": "In blind human grading: no loss on the web; the PDF difference is not statistically distinguishable."
+  },
+  {
+   "id": "f6",
+   "scene": "results",
+   "start": 119.976,
+   "end": 123.234,
+   "take": "f6.wav",
+   "pauses": [
+    1.562
+   ],
+   "cer": 0.0,
+   "ar": "ولم يُثبت ضبط LoRA فائدة، فأبقينا النموذج الأساسي.",
+   "en": "LoRA fine-tuning showed no benefit, so we kept the base model."
+  },
+  {
+   "id": "g1",
+   "scene": "close",
+   "start": 124.814,
+   "end": 130.938,
+   "take": "g1.wav",
+   "pauses": [
+    0.83,
+    2.16,
+    3.458,
+    5.053
+   ],
+   "cer": 0.0,
+   "ar": "الخلاصة: إصلاح النص العربي يساعد حيث يتلف، ولا يضرّ حيث يسلم.",
+   "en": "The takeaway: repairing Arabic text helps where it is damaged, and does no harm where it is clean."
+  },
+  {
+   "id": "g2",
+   "scene": "close",
+   "start": 131.518,
+   "end": 136.202,
+   "take": "g2.wav",
+   "pauses": [
+    0.669,
+    1.341,
+    2.152,
+    2.579,
+    3.226
+   ],
+   "cer": 0.0,
+   "ar": "ميزان: نقيس، ولا نفترض.",
+   "en": "Mizan: we measure; we don't assume."
+  }
+ ],
+ "cues": [
+  {
+   "line": "a1",
+   "start": 0.8,
+   "end": 5.216,
+   "text": "This is a real line from a Ministry of Tourism regulation."
+  },
+  {
+   "line": "a2",
+   "start": 5.256,
+   "end": 8.341,
+   "text": "This is how the model receives it after PDF extraction:"
+  },
+  {
+   "line": "a2",
+   "start": 8.381,
+   "end": 12.768,
+   "text": "“does not exceed” turned into “al tazid”, and the negation is gone."
+  },
+  {
+   "line": "a3",
+   "start": 13.198,
+   "end": 17.509,
+   "text": "Stretched kashida letters alone fill almost a third of the tokens."
+  },
+  {
+   "line": "b1",
+   "start": 18.739,
+   "end": 25.632,
+   "text": "We built Mizan: a complete Gen AI system that answers from tourism regulations."
+  },
+  {
+   "line": "b2",
+   "start": 25.672,
+   "end": 28.83,
+   "text": "We built it twice, with the same documents and models."
+  },
+  {
+   "line": "b2",
+   "start": 28.87,
+   "end": 32.546,
+   "text": "The only difference: how the Arabic text is processed."
+  },
+  {
+   "line": "c1",
+   "start": 33.476,
+   "end": 40.424,
+   "text": "Standard only cleans whitespace. Mizan-lite repairs the extraction damage."
+  },
+  {
+   "line": "c2",
+   "start": 40.464,
+   "end": 45.986,
+   "text": "From there the paths are identical: an embedding model finds 20 passages,"
+  },
+  {
+   "line": "c2",
+   "start": 46.026,
+   "end": 51.934,
+   "text": "a reranker keeps 4, and the base model, Qwen3-4B, writes the answer from them,"
+  },
+  {
+   "line": "c3",
+   "start": 51.974,
+   "end": 56.723,
+   "text": "with a prompt we designed so that it cites the page or declines."
+  },
+  {
+   "line": "d1",
+   "start": 58.353,
+   "end": 62.693,
+   "text": "We ask Mizan: when must a facility request its classification certificate?"
+  },
+  {
+   "line": "d2",
+   "start": 63.823,
+   "end": 69.569,
+   "text": "Standard missed the evidence and answered 60 days, from another regulation."
+  },
+  {
+   "line": "d2",
+   "start": 69.609,
+   "end": 73.625,
+   "text": "Mizan-lite found the right page: 180 days."
+  },
+  {
+   "line": "e1",
+   "start": 75.155,
+   "end": 78.508,
+   "text": "Then Mizan Insights explains the difference from facts computed by code,"
+  },
+  {
+   "line": "e1",
+   "start": 78.548,
+   "end": 81.054,
+   "text": "and the explanation is checked before it is shown."
+  },
+  {
+   "line": "e2",
+   "start": 81.094,
+   "end": 86.156,
+   "text": "Here only Mizan-lite found the evidence, but it won't judge from a single question."
+  },
+  {
+   "line": "f1",
+   "start": 89.286,
+   "end": 93.243,
+   "text": "Then we tested it on 266 blind questions."
+  },
+  {
+   "line": "f2",
+   "start": 93.673,
+   "end": 99.127,
+   "text": "On PDFs, Mizan-lite found the right evidence for 80% of questions,"
+  },
+  {
+   "line": "f2",
+   "start": 99.167,
+   "end": 103.835,
+   "text": "against 68%; the gap narrows when regulation titles are added."
+  },
+  {
+   "line": "f3",
+   "start": 104.265,
+   "end": 106.817,
+   "text": "On clean web text: no difference."
+  },
+  {
+   "line": "f4",
+   "start": 107.247,
+   "end": 110.96,
+   "text": "And the PDF index is about a third smaller."
+  },
+  {
+   "line": "f5",
+   "start": 112.59,
+   "end": 115.473,
+   "text": "In blind human grading: no loss on the web;"
+  },
+  {
+   "line": "f5",
+   "start": 115.513,
+   "end": 118.746,
+   "text": "the PDF difference is not statistically distinguishable."
+  },
+  {
+   "line": "f6",
+   "start": 119.976,
+   "end": 123.484,
+   "text": "LoRA fine-tuning showed no benefit, so we kept the base model."
+  },
+  {
+   "line": "g1",
+   "start": 124.814,
+   "end": 128.233,
+   "text": "The takeaway: repairing Arabic text helps where it is damaged,"
+  },
+  {
+   "line": "g1",
+   "start": 128.273,
+   "end": 131.188,
+   "text": "and does no harm where it is clean."
+  },
+  {
+   "line": "g2",
+   "start": 131.518,
+   "end": 136.452,
+   "text": "Mizan: we measure; we don't assume."
+  }
+ ]
+}

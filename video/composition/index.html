@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Mizan · مِيزان — project video</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: "PlexAr"; src: url("assets/fonts/IBMPlexSansArabic-Light.ttf"); font-weight: 300; }
+@font-face { font-family: "PlexAr"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "PlexAr"; src: url("assets/fonts/IBMPlexSansArabic-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "PlexAr"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "PlexAr"; src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Amiri"; src: url("assets/fonts/Amiri-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Amiri"; src: url("assets/fonts/Amiri-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "PlexMono"; src: url("assets/fonts/IBMPlexMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "PlexMono"; src: url("assets/fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "PlexMono"; src: url("assets/fonts/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
+html, body { margin: 0; background: #0f1211; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0f1211; color: #edece7;
+        font-family: "PlexAr", sans-serif; direction: rtl; font-size: 34px; }
+.clip, .inner { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.center { left: 0; right: 0; text-align: center; }
+.en { direction: ltr; unicode-bidi: isolate; font-family: "PlexAr", sans-serif; font-size: 0.82em; }
+.mono { font-family: "PlexMono", monospace; direction: ltr; unicode-bidi: isolate; }
+.muted { color: #9ea7a3; }
+.big { font-size: 30px; }
+.big2 { font-size: 46px; color: #c9cec9; }
+.dot { color: #6f7874; margin: 0 10px; }
+.teal { color: #6cc4bd; }
+.std { color: #a3b0c4; }
+.gold { color: #e9c46a; }
+/* chrome */
+#top { position: absolute; left: 96px; right: 96px; top: 34px; height: 48px; }
+#chaps { position: absolute; right: 0; top: 0; height: 48px; width: 1000px; }
+.chap { position: absolute; right: 0; top: 4px; display: flex; gap: 16px; align-items: baseline; opacity: 0; font-size: 28px; white-space: nowrap; }
+.c-n { color: #6cc4bd; font-size: 22px; }
+.c-a { font-weight: 600; }
+#mark { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 12px; direction: rtl; color: #c9cec9; }
+.mk-ar { font-weight: 700; font-size: 28px; }
+.mk-en { font-size: 22px; color: #9ea7a3; letter-spacing: .12em; }
+#prog { position: absolute; left: 96px; right: 96px; top: 92px; height: 3px; display: flex; gap: 8px; }
+.seg { flex: 1; background: #1f2624; border-radius: 2px; overflow: hidden; }
+.seg-f { width: 100%; height: 100%; background: #6cc4bd; }
+#subs { position: absolute; left: 0; right: 0; bottom: 40px; height: 120px; }
+.sub { position: absolute; left: 160px; right: 160px; bottom: 0; text-align: center; opacity: 0; }
+.sub span { display: inline-block; max-width: 1480px; padding: 10px 26px 12px; border-radius: 12px; background: rgba(6, 8, 8, .82);
+            color: #f6f5f1; font-size: 35px; line-height: 1.38; font-weight: 500; font-family: "PlexAr", sans-serif; }
+/* hook */
+.hook { font-family: "Amiri", serif; font-size: 132px; font-weight: 700; line-height: 1.25; opacity: 0; }
+.hook .ok { color: #6cc4bd; }
+.hook .bad { color: #e9c46a; }
+.hook2 { font-family: "Amiri", serif; font-size: 100px; font-weight: 400; line-height: 1.35; opacity: 0; }
+.hook2 .k { color: inherit; }
+.tag { font-size: 32px; font-weight: 600; opacity: 0; }
+.tag.teal { color: #6cc4bd; } .tag.gold { color: #e9c46a; }
+#h-src, #k-cap { font-size: 30px; color: #c9cec9; opacity: 0; }
+#h-scan { width: 6px; height: 230px; border-radius: 3px; background: #e9c46a; box-shadow: 0 0 30px 6px rgba(233,196,106,.45); opacity: 0; }
+.pill { display: inline-block; padding: 12px 30px; border-radius: 999px; border: 2px solid #3a4441; font-size: 32px; font-weight: 500; }
+.pill.gold { border-color: #e9c46a; color: #e9c46a; background: rgba(233,196,106,.08); }
+#h-lost, #k-bar { opacity: 0; }
+.kb-top { display: flex; align-items: baseline; gap: 28px; margin-bottom: 18px; }
+.kb-big { font-size: 110px; font-weight: 600; color: #e9c46a; font-family: "PlexAr", sans-serif; direction: ltr; }
+.kb-lbl { font-size: 36px; }
+.kb-track { height: 36px; border-radius: 8px; background: #252b29; overflow: hidden; display: flex; }
+.kb-fill { height: 100%; width: 0%; background: #e9c46a; }
+.kb-foot { margin-top: 14px; font-size: 22px; color: #6f7874; }
+/* reveal */
+.name { font-size: 176px; font-weight: 700; line-height: 1.05; }
+.latin { font-size: 40px; letter-spacing: .5em; color: #9ea7a3; font-family: "PlexAr", sans-serif; }
+.tagline { font-size: 44px; font-weight: 500; }
+.chip { display: inline-flex; gap: 12px; align-items: baseline; padding: 12px 26px; margin: 0 10px; border-radius: 999px;
+        border: 1.5px solid #34403c; background: #151a19; font-size: 28px; }
+.chip.sm { font-size: 22px; padding: 6px 16px; margin: 5px 0 5px 8px; }
+#rv-logo-wrap, #rv-name, #rv-latin, #rv-tag, #rv-tag-en, #rv-chips .chip { opacity: 0; }
+.chead { position: absolute; width: 500px; text-align: center; font-size: 40px; font-weight: 700; opacity: 0; }
+.chead.std { color: #a3b0c4; } .chead.mz { color: #6cc4bd; }
+.crow { position: absolute; left: 180px; width: 1560px; height: 62px; display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid #222a28; opacity: 0; }
+.crow .cv { width: 500px; text-align: center; font-size: 38px; color: #6f7874; }
+.crow .cl { font-size: 34px; text-align: center; flex: 1; }
+.crow.diff { height: 112px; border: 2px solid #e9c46a; border-radius: 16px; background: rgba(233,196,106,.06); }
+.crow.diff .cv { font-size: 32px; } .crow.diff .cv.std { color: #a3b0c4; } .crow.diff .cv.mz { color: #6cc4bd; }
+.crow.diff .cl { font-weight: 600; color: #e9c46a; }
+#cr-only { opacity: 0; }
+/* pipeline */
+.lane { position: absolute; border-radius: 18px; border: 1.5px solid #2c3331; background: #141918; padding: 20px 24px; box-sizing: border-box; opacity: 0; }
+.lane.std .l-h { color: #a3b0c4; } .lane.mz .l-h { color: #6cc4bd; } .lane.mz { border-color: rgba(108,196,189,.45); }
+.l-h { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+.l-b { font-size: 28px; margin-bottom: 12px; }
+.l-x { font-family: "Amiri", serif; font-size: 40px; color: #c9cec9; position: absolute; bottom: 16px; right: 24px; }
+.l-x .k, #k-line .k { color: inherit; }
+.lane .l-x .k { color: #e9c46a; }
+.l-x.good { color: #6cc4bd; opacity: 0; }
+.l-chips { display: flex; flex-wrap: wrap; }
+.l-chips .chip { opacity: 0; }
+.bus { position: absolute; width: 4px; background: #3a4441; border-radius: 2px; }
+#sh-head { font-size: 32px; font-weight: 600; opacity: 0; }
+.node { position: absolute; width: 250px; height: 184px; border-radius: 16px; border: 2px solid #2c3331; background: #151a19;
+        padding: 18px 16px; box-sizing: border-box; opacity: 0; }
+.n-t { font-size: 27px; font-weight: 600; color: #edece7; margin-bottom: 10px; }
+.n-t.mono { font-size: 21px; color: #6cc4bd; }
+.n-m { font-size: 30px; font-weight: 500; margin-bottom: 6px; }
+.n-s { font-size: 21px; }
+.arrow { position: absolute; width: 32px; height: 4px; background: #3a4441; }
+.card { position: absolute; border-radius: 18px; border: 1.5px solid #2c3331; background: #141918; padding: 22px 26px; box-sizing: border-box; opacity: 0; }
+.c-h { font-size: 28px; font-weight: 700; margin-bottom: 14px; }
+.q { font-family: "Amiri", serif; font-size: 29px; color: #c9cec9; margin-bottom: 10px; line-height: 1.5; }
+.cite { direction: rtl; font-size: 19px; padding: 10px 14px; border-radius: 8px; border: 1.5px solid #6cc4bd; color: #d8efec;
+        background: rgba(108,196,189,.10); margin-bottom: 16px; display: inline-block; font-family: "PlexAr", sans-serif; }
+.c-ok { font-size: 25px; color: #6cc4bd; margin-bottom: 6px; }
+.c-ok.en { color: #9ea7a3; font-size: 21px; }
+/* footage */
+.frame { position: absolute; overflow: hidden; border-radius: 16px; border: 1.5px solid #2c3331; background: #121615; opacity: 0; }
+.cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.cam img { position: absolute; left: 0; top: 0; display: block; }
+#cam-ready, #cam-load, #cam-ans { opacity: 0; }
+.tf { opacity: 0; }
+.hl { position: absolute; border: 6px solid; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(0,0,0,0); opacity: 0; box-sizing: border-box; }
+.flabel { position: absolute; left: 136px; top: 862px; padding: 10px 18px; border-radius: 10px; background: rgba(8,10,10,.86);
+          font-size: 24px; opacity: 0; border: 1px solid #2c3331; }
+.live { color: #6cc4bd; font-size: 18px; }
+.note { position: absolute; padding: 14px 22px; border-radius: 12px; background: rgba(8,10,10,.9); border: 1.5px solid #2c3331;
+        font-size: 28px; opacity: 0; max-width: 820px; }
+.sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; margin-left: 12px; vertical-align: middle; }
+.sw.std { background: #a3b0c4; } .sw.mz { background: #6cc4bd; transform: rotate(45deg); }
+.steps { position: absolute; left: 120px; top: 862px; width: 1680px; display: flex; gap: 22px; justify-content: flex-start; }
+.step { padding: 10px 20px; border-radius: 12px; background: rgba(8,10,10,.9); border: 1.5px solid #2c3331; font-size: 26px; opacity: 0; }
+.step .num { display: inline-block; width: 34px; height: 34px; border-radius: 50%; background: #6cc4bd; color: #0f1211; text-align: center;
+             font-weight: 700; margin-left: 12px; font-size: 22px; line-height: 34px; }
+#tri-wrap { opacity: 0; }
+.tri-h { font-size: 44px; font-weight: 700; text-align: center; }
+.tri-h2 { text-align: center; margin: 6px 0 28px; font-size: 28px; }
+.tri-row { display: flex; flex-direction: column; gap: 30px; }
+.tri { opacity: 0; display: flex; gap: 34px; align-items: center; }
+.tri-l { width: 306px; font-size: 30px; font-weight: 600; }
+.tri-l .en { font-size: 22px; font-weight: 400; }
+.tri-img { position: relative; overflow: hidden; border-radius: 12px; border: 1.5px solid #3a4441; }
+.tri-img img { position: absolute; }
+/* results */
+.eyebrow { position: absolute; left: 0; right: 0; top: 118px; text-align: center; font-size: 24px; color: #9ea7a3; opacity: 0; }
+.eyebrow .en { font-size: 22px; }
+.mega { font-size: 250px; font-weight: 600; line-height: 1; font-family: "PlexAr", sans-serif; }
+.h2 { font-size: 54px; font-weight: 700; }
+#r1-n, #r1-l, #r1-pdf, #r1-web, #r1-chips { opacity: 0; }
+.blk { border: 1.5px solid #2c3331; border-radius: 18px; padding: 22px; text-align: center; background: #141918; }
+.blk-n { font-size: 64px; color: #edece7; }
+.blk-t { font-size: 30px; }
+.blk-e { font-size: 22px; }
+#r2-t, #r3-n, #r3-l, #r3-sub, #r3-dis, #r4-t, #r4-ax, #r4-ref, #r5-t, #r5-v, #d-titles { opacity: 0; }
+.legend { position: absolute; font-size: 26px; display: flex; align-items: center; gap: 10px; direction: ltr; opacity: 0; }
+.legend .sw { margin: 0 6px 0 18px; }
+.axis { position: absolute; height: 2px; background: #3a4441; }
+.vbar { position: absolute; width: 170px; border-radius: 10px 10px 0 0; }
+.vval { position: absolute; width: 210px; text-align: center; font-size: 36px; opacity: 0; }
+.vlab { position: absolute; width: 230px; text-align: center; font-size: 26px; color: #c9cec9; opacity: 0; }
+.grp { position: absolute; text-align: center; font-size: 32px; font-weight: 600; opacity: 0; }
+.delta { position: absolute; text-align: center; opacity: 0; }
+.d-big { font-size: 64px; font-weight: 700; font-family: "PlexAr", sans-serif; }
+.d-ci { font-size: 22px; color: #9ea7a3; }
+.foot { position: absolute; text-align: center; font-size: 26px; color: #c9cec9; }
+.num { font-family: "PlexMono", monospace; direction: ltr; unicode-bidi: isolate; color: #edece7; margin: 0 6px; }
+.foot .en { display: block; font-size: 22px; }
+.foot2 .en { font-size: 22px; }
+.hb-row { position: absolute; left: 200px; width: 1520px; display: flex; align-items: center; gap: 26px; opacity: 0; }
+.hb-name { width: 260px; font-size: 32px; font-weight: 600; }
+.hb-track { width: 1100px; height: 46px; display: flex; }
+.hb { height: 100%; border-radius: 8px; }
+.hb-v { font-size: 30px; }
+.ip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; }
+.ip-axis { position: absolute; height: 2px; background: #3a4441; }
+.tick { position: absolute; width: 60px; margin-left: -30px; text-align: center; font-family: "PlexMono", monospace; font-size: 22px; color: #6f7874; }
+.tick.zero { color: #edece7; }
+.ip-zero { position: absolute; width: 2px; background: #edece7; opacity: .7; }
+.ip-margin { position: absolute; width: 0; border-left: 2px dashed #e5806b; }
+.ip-mlab { position: absolute; width: 300px; text-align: center; font-family: "PlexMono", monospace; font-size: 22px; color: #e5806b; }
+.ip-row { position: absolute; left: 0; top: 0; }
+.ip-lab { position: absolute; font-size: 34px; font-weight: 600; text-align: right; }
+.ip-lab .en { font-size: 24px; font-weight: 400; margin-right: 14px; }
+.ip-ci { position: absolute; height: 8px; margin-top: -4px; border-radius: 4px; }
+.ip-pt { position: absolute; width: 30px; height: 30px; border-radius: 50%; border: 3px solid #0f1211; box-sizing: border-box; }
+.ip-val { position: absolute; width: 320px; text-align: center; font-size: 25px; color: #c9cec9; white-space: nowrap; }
+.ip-badge { position: absolute; padding: 8px 20px; border-radius: 999px; border: 2px solid; font-size: 27px; white-space: nowrap; }
+/* close */
+.take { position: absolute; left: 420px; right: 420px; display: flex; align-items: center; gap: 36px; opacity: 0; }
+.tk-i { font-size: 64px; width: 90px; text-align: center; font-weight: 700; }
+.tk-t .en { display: block; }
+.tk-a { font-size: 58px; font-weight: 700; white-space: nowrap; line-height: 1.25; }
+#cl-logo, #cl-motto, #cl-motto-en, #cl-team, #cl-team-en, #cl-org, #cl-black { opacity: 0; }
+.motto { font-size: 124px; font-weight: 700; }
+.team { font-size: 38px; font-weight: 600; }
+#cl-org { font-size: 26px; color: #c9cec9; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="mizan" data-width="1920" data-height="1080" data-duration="139.682" data-fps="30">
+<div class="clip" id="s1" data-start="0.0" data-duration="18.639" data-track-index="1"><div class="inner" id="s1-in">
+<div class="abs center" id="h-src" style="top:250px">لائحة الإرشاد السياحي · صفحة 8 <span class="dot">·</span> <span class="en muted" dir="ltr">Tour Guide Regulations, page 8</span></div>
+<div class="abs center tag teal" id="h-tag-off" style="top:330px">النص الرسمي <span class="en" dir="ltr">official text</span></div>
+<div class="abs center tag gold" id="h-tag-ext" style="top:330px">كما يصل بعد استخراجه من PDF <span class="en" dir="ltr">as extracted from the PDF</span></div>
+<div class="abs center hook" id="h-off" style="top:392px"><span class="ok">لا</span> تزيد مدة سريان الترخيص</div>
+<div class="abs center hook" id="h-ext" style="top:392px"><span class="bad">ال</span> تزيد مدة سريان الترخيص</div>
+<div class="abs" id="h-scan" style="top:380px; left:1500px"></div>
+<div class="abs center" id="h-lost" style="top:600px"><span class="pill gold">ضاعت أداة النفي <span class="en" dir="ltr">the negation is gone</span></span></div>
+<div class="abs center muted" id="k-cap" style="top:200px">سطرٌ آخر من الصفحة نفسها، كما استُخرج <span class="dot">·</span> <span class="en muted" dir="ltr">another line from the same page, as extracted</span></div>
+<div class="abs center hook2" id="k-line" style="top:262px">يج<span class="k">ـ</span>ب أن يحت<span class="k">ـ</span>وي الترخي<span class="k">ـ</span>ص عل<span class="k">ـ</span>ى بيان<span class="k">ـ</span>ات المرخ<span class="k">ـ</span>ص ل<span class="k">ـ</span>ه</div>
+<div class="abs" id="k-bar" style="top:520px; left:310px; width:1300px">
+  <div class="kb-top"><span class="kb-big" id="k-pct">0%</span><span class="kb-lbl">من رموز النص المستخرج حروفُ تطويل <span class="en muted" dir="ltr">of the extracted text&#x27;s tokens are kashida</span></span></div>
+  <div class="kb-track"><div class="kb-fill" id="k-fill"></div></div>
+  <div class="kb-foot mono">21,109 / 71,046 tokens · 8 Ministry PDFs · Qwen3 tokenizer</div>
+</div></div></div><div class="clip" id="s2" data-start="18.139" data-duration="15.337" data-track-index="2"><div class="inner" id="s2-in">
+<div class="abs center" id="rv-logo-wrap" style="top:150px"><svg id="rv-logo" class="logo" viewBox="0 0 40 28" width="330" height="231" aria-hidden="true"><rect x="19" y="5" width="2" height="19" rx="1" fill="#edece7" opacity=".45"/><rect x="13" y="24" width="14" height="2.4" rx="1.2" fill="#edece7" opacity=".45"/><g id="rv-logo-beam" class="beam"><line id="rv-logo-bar" x1="5" y1="5" x2="35" y2="5" stroke="#6cc4bd" stroke-width="2.4" stroke-linecap="round" pathLength="1"/><path d="M6 5 2.5 15M6 5l3.5 10M34 5l-3.5 10M34 5l3.5 10" stroke="#edece7" stroke-width="1" opacity=".5"/><path d="M1.5 15h9a4.5 4.5 0 0 1-9 0z" fill="none" stroke="#a3b0c4" stroke-width="1.6"/><path d="M29.5 15h9a4.5 4.5 0 0 1-9 0z" fill="rgba(108,196,189,.25)" stroke="#6cc4bd" stroke-width="1.6"/></g><circle cx="20" cy="5" r="2.6" fill="#6cc4bd"/></svg></div>
+<div class="abs center" id="rv-name" style="top:385px"><span class="name">مِيزان</span></div>
+<div class="abs center" id="rv-latin" style="top:585px"><span class="latin" dir="ltr">MIZAN</span></div>
+<div class="abs center" id="rv-tag" style="top:660px"><span class="tagline">نظام ذكاء اصطناعي توليدي متكامل، يجيب من وثائق لوائح السياحة السعودية</span></div>
+<div class="abs center" id="rv-tag-en" style="top:728px"><span class="en muted big" dir="ltr">A complete Gen AI system that answers from Saudi tourism-regulation documents</span></div>
+<div class="abs center" id="rv-chips" style="top:812px"><span class="chip" id="rvc0">يجيب من الوثائق الرسمية <span class="en muted" dir="ltr">answers from the official documents</span></span><span class="chip" id="rvc1">يستشهد بالملف والصفحة <span class="en muted" dir="ltr">cites file and page</span></span><span class="chip" id="rvc2">يعمل محليًّا بنماذج مفتوحة <span class="en muted" dir="ltr">runs locally on open models</span></span></div>
+<div class="abs" id="cmp" style="top:0; left:0; width:1920px; height:1080px">
+  <div class="chead std" id="ch-std" style="top:300px; left:1240px">□ القياسي <span class="en" dir="ltr">Standard</span></div>
+  <div class="chead mz" id="ch-mz" style="top:300px; left:180px">◆ ميزان-لايت <span class="en" dir="ltr">Mizan-lite</span></div>
+  <div class="crow" id="cr0" style="top:392px"><span class="cv std">=</span><span class="cl">الوثائق <span class="en muted" dir="ltr">documents</span></span><span class="cv mz">=</span></div><div class="crow" id="cr1" style="top:466px"><span class="cv std">=</span><span class="cl">الأسئلة <span class="en muted" dir="ltr">questions</span></span><span class="cv mz">=</span></div><div class="crow" id="cr2" style="top:540px"><span class="cv std">=</span><span class="cl">النماذج <span class="en muted" dir="ltr">models</span></span><span class="cv mz">=</span></div><div class="crow" id="cr3" style="top:614px"><span class="cv std">=</span><span class="cl">الموجِّه <span class="en muted" dir="ltr">prompt</span></span><span class="cv mz">=</span></div>
+  <div class="crow diff" id="cr-diff" style="top:700px"><span class="cv std big">ينظّف المسافات فقط <span class="en" dir="ltr">whitespace only</span></span>
+  <span class="cl">معالجة النص قبل الفهرسة <span class="en muted" dir="ltr">text preprocessing</span></span>
+  <span class="cv mz big">يُصلح تلف الاستخراج <span class="en" dir="ltr">repairs extraction damage</span></span></div>
+  <div class="abs center" id="cr-only" style="top:842px"><span class="pill gold">الفرق الوحيد <span class="en" dir="ltr">the only difference</span></span></div>
+</div></div></div><div class="clip" id="s3" data-start="32.976" data-duration="24.677" data-track-index="1"><div class="inner" id="s3-in">
+<div class="lane std" id="ln-std" style="left:1290px; top:192px; width:510px; height:214px">
+  <div class="l-h">□ القياسي <span class="en" dir="ltr">Standard</span></div>
+  <div class="l-b">ينظّف المسافات فقط <span class="en muted" dir="ltr">whitespace only</span></div>
+  <div class="l-x">ال تزيد · يج<span class="k">ـ</span>ب أن يحت<span class="k">ـ</span>وي</div>
+</div>
+<div class="lane mz" id="ln-mz" style="left:1290px; top:424px; width:510px; height:452px">
+  <div class="l-h">◆ ميزان-لايت <span class="en" dir="ltr">Mizan-lite</span></div>
+  <div class="l-chips"><span class="chip sm" id="pc0">إصلاح «لا» <span class="en muted" dir="ltr">lam-alef</span></span><span class="chip sm" id="pc1">حذف التطويل <span class="en muted" dir="ltr">kashida</span></span><span class="chip sm" id="pc2">الرموز الخفية <span class="en muted" dir="ltr">invisible marks</span></span><span class="chip sm" id="pc3">توحيد Unicode <span class="en muted" dir="ltr">NFKC</span></span><span class="chip sm" id="pc4">الأرقام والحروف <span class="en muted" dir="ltr">digits, letter forms</span></span></div>
+  <div class="l-x" id="mz-bad">ال تزيد · يج<span class="k">ـ</span>ب أن يحت<span class="k">ـ</span>وي</div>
+  <div class="l-x good" id="mz-good">لا تزيد · يجب أن يحتوي</div>
+</div>
+<div class="bus" id="bus" style="left:1236px; top:298px; height:322px"></div>
+<div class="abs" id="sh-head" style="left:104px; top:206px; width:1096px">بعدها يتطابق المساران <span class="en muted" dir="ltr">from here, identical in both pipelines · one index per pipeline</span></div>
+<div class="node" id="n0" style="left:950px; top:300px"><div class="n-t">تقطيع <span class="en muted" dir="ltr">Chunking</span></div><div class="n-s en muted" dir="ltr">600 chars · overlap 100</div></div><div class="node" id="n1" style="left:668px; top:300px"><div class="n-t mono">Qwen3-Embedding-0.6B</div><div class="n-m">يجد 20 مقطعًا مرشّحًا</div><div class="n-s en muted" dir="ltr">20 candidates</div></div><div class="arrow" id="na1" style="left:918px; top:376px"></div><div class="node" id="n2" style="left:386px; top:300px"><div class="n-t mono">Qwen3-Reranker-0.6B</div><div class="n-m">يختار أفضل 4</div><div class="n-s en muted" dir="ltr">keeps the best 4</div></div><div class="arrow" id="na2" style="left:636px; top:376px"></div><div class="node" id="n3" style="left:104px; top:300px"><div class="n-t mono">Qwen3-4B-Instruct</div><div class="n-m">النموذج الأساسي</div><div class="n-s en muted" dir="ltr">base model · 4-bit · local</div></div><div class="arrow" id="na3" style="left:354px; top:376px"></div>
+<div class="card" id="pr-card" style="left:640px; top:512px; width:560px; height:330px">
+  <div class="c-h">الموجِّه <span class="en muted" dir="ltr">prompt v1 · our design · 4 versions compared</span></div>
+  <div class="q">«اعتمادًا على السياق المرفق فقط»</div>
+  <div class="q">«اذكر المصدر … بالصيغة [اسم الملف، صفحة N]»</div>
+  <div class="q">«لا يحتوي السياق المتاح على إجابة هذا السؤال»</div>
+</div>
+<div class="card" id="ans-card" style="left:104px; top:512px; width:506px; height:330px">
+  <div class="c-h">الإجابة مع الاستشهاد <span class="en muted" dir="ltr">answer + citation</span></div>
+  <div class="cite">[Hospitality-Facilities-Regulations-Ar-V012.pdf، صفحة 13]</div>
+  <div class="c-ok">✓ الكود يتحقق أن الصفحة كانت ضمن ما رآه النموذج</div>
+  <div class="c-ok en muted" dir="ltr">code checks the cited page was among the passages shown</div>
+</div></div></div><div class="clip" id="s4" data-start="57.153" data-duration="18.052" data-track-index="2"><div class="inner" id="s4-in"><div class="frame" id="fr4" style="left:120px; top:118px; width:1680px; height:812px"><div class="cam" id="cam-home" style="width:2880px; height:1800px"><img src="assets/shots/home.jpg" width="2880" height="1800" alt=""><img class="tf" id="tf0" src="assets/typing/0000.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf1" src="assets/typing/0001.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf2" src="assets/typing/0002.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf3" src="assets/typing/0003.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf4" src="assets/typing/0004.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf5" src="assets/typing/0005.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf6" src="assets/typing/0006.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf7" src="assets/typing/0007.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf8" src="assets/typing/0008.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf9" src="assets/typing/0009.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf10" src="assets/typing/0010.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf11" src="assets/typing/0011.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf12" src="assets/typing/0012.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf13" src="assets/typing/0013.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf14" src="assets/typing/0014.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf15" src="assets/typing/0015.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf16" src="assets/typing/0016.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf17" src="assets/typing/0017.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf18" src="assets/typing/0018.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf19" src="assets/typing/0019.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf20" src="assets/typing/0020.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf21" src="assets/typing/0021.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf22" src="assets/typing/0022.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf23" src="assets/typing/0023.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf24" src="assets/typing/0024.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf25" src="assets/typing/0025.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf26" src="assets/typing/0026.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf27" src="assets/typing/0027.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf28" src="assets/typing/0028.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf29" src="assets/typing/0029.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf30" src="assets/typing/0030.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf31" src="assets/typing/0031.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf32" src="assets/typing/0032.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf33" src="assets/typing/0033.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf34" src="assets/typing/0034.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf35" src="assets/typing/0035.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf36" src="assets/typing/0036.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf37" src="assets/typing/0037.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf38" src="assets/typing/0038.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf39" src="assets/typing/0039.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf40" src="assets/typing/0040.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf41" src="assets/typing/0041.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf42" src="assets/typing/0042.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf43" src="assets/typing/0043.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf44" src="assets/typing/0044.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf45" src="assets/typing/0045.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf46" src="assets/typing/0046.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf47" src="assets/typing/0047.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf48" src="assets/typing/0048.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf49" src="assets/typing/0049.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf50" src="assets/typing/0050.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf51" src="assets/typing/0051.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf52" src="assets/typing/0052.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf53" src="assets/typing/0053.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf54" src="assets/typing/0054.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf55" src="assets/typing/0055.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""><img class="tf" id="tf56" src="assets/typing/0056.jpg" style="left:1256px; top:418px" width="1270" height="958" alt=""></div><div class="cam" id="cam-ready" style="width:2880px; height:1800px"><img src="assets/shots/ready.jpg" width="2880" height="1800" alt=""><div class="hl" id="hl-run" style="left:1640px; top:1396px; width:860px; height:108px; border-color:#6cc4bd"></div></div><div class="cam" id="cam-load" style="width:2880px; height:1800px"><img src="assets/shots/loading.jpg" width="2880" height="1800" alt=""></div><div class="cam" id="cam-ans" style="width:2168px; height:1714px"><img src="assets/shots/answers.jpg" width="2168" height="1714" alt=""><div class="hl" id="hl-std" style="left:1102px; top:452px; width:1050px; height:120px; border-color:#e5806b"></div><div class="hl" id="hl-stdx" style="left:1102px; top:760px; width:1050px; height:50px; border-color:#e5806b"></div><div class="hl" id="hl-mz" style="left:140px; top:452px; width:912px; height:120px; border-color:#6cc4bd"></div><div class="hl" id="hl-gold" style="left:22px; top:1282px; width:1042px; height:156px; border-color:#6cc4bd"></div></div></div><div class="flabel" id="fr4-lbl"><span class="live">●</span> التطبيق الحقيقي، يعمل محليًّا <span class="en muted" dir="ltr">the real app, running locally · Ollama + open Qwen3 models · 8 documents · 159 pages</span></div>
+<div class="note" id="n-std" style="right:136px; top:134px"><span class="sw std"></span>القياسي: 60 يومًا، من لائحة أخرى (ص 6) <span class="en muted" dir="ltr">Standard: 60 days, from another regulation (p. 6)</span></div>
+<div class="note" id="n-mz" style="left:136px; top:134px"><span class="sw mz"></span>ميزان-لايت: 180 يومًا، من الصفحة الصحيحة (ص 13) <span class="en muted" dir="ltr">Mizan-lite: 180 days, from the right page (p. 13)</span></div>
+<div class="note" id="n-gold" style="left:136px; top:134px"><span class="sw mz"></span>المقطع الذي يحمل الدليل المرجعي، في المرتبة 3 <span class="en muted" dir="ltr">the passage holding the reference evidence, rank 3</span></div></div></div><div class="clip" id="s5" data-start="74.705" data-duration="14.581" data-track-index="1"><div class="inner" id="s5-in"><div class="frame" id="fr5" style="left:120px; top:118px; width:1680px; height:812px"><div class="cam" id="cam-ins" style="width:2092px; height:1590px"><img src="assets/shots/insights.jpg" width="2092" height="1590" alt=""><div class="hl" id="hl-facts" style="left:18px; top:1494px; width:2058px; height:82px; border-color:#6cc4bd"></div><div class="hl" id="hl-fchips" style="left:1560px; top:706px; width:172px; height:62px; border-color:#6cc4bd"></div><div class="hl" id="hl-obs" style="left:1060px; top:668px; width:1030px; height:104px; border-color:#6cc4bd"></div><div class="hl" id="hl-prov" style="left:1020px; top:1340px; width:1062px; height:94px; border-color:#6cc4bd"></div><div class="hl" id="hl-find" style="left:18px; top:236px; width:2058px; height:238px; border-color:#e9c46a"></div><div class="hl" id="hl-rec" style="left:1050px; top:920px; width:1040px; height:200px; border-color:#e9c46a"></div></div></div>
+<div class="steps" id="steps"><div class="step" id="st0"><span class="num">1</span>الكود يحسب الحقائق <span class="en muted" dir="ltr">code computes the facts (F1–F19)</span></div><div class="step" id="st1"><span class="num">2</span>النموذج يكتب الشرح <span class="en muted" dir="ltr">the model writes the explanation</span></div><div class="step" id="st2"><span class="num">3</span>يُفحص الشرح قبل عرضه <span class="en muted" dir="ltr">the explanation is checked before it is shown</span></div></div>
+<div class="abs" id="tri-wrap" style="left:140px; top:140px; width:1640px">
+  <div class="tri-h">ثلاثة أسئلة حقيقية، والحكم نفسه: الأدلة غير كافية من سؤالٍ واحد</div>
+  <div class="tri-h2"><span class="en muted" dir="ltr">Three real questions, one verdict: not enough evidence to judge from a single question</span></div>
+  <div class="tri-row"><div class="tri" id="tri0"><div class="tri-l">ميزان-لايت وحده وجد الدليل<div><span class="en muted" dir="ltr">only Mizan-lite found the evidence</span></div></div><div class="tri-img" style="width:1300px; height:150px"><img src="assets/shots/insights.jpg" style="width:1321px; height:1004px; left:-11px; top:-149px" alt=""></div></div><div class="tri" id="tri1"><div class="tri-l">الإجابتان متطابقتان<div><span class="en muted" dir="ltr">both gave the same answer</span></div></div><div class="tri-img" style="width:1300px; height:182px"><img src="assets/shots/ins_r5.jpg" style="width:1321px; height:1159px; left:-11px; top:-149px" alt=""></div></div><div class="tri" id="tri2"><div class="tri-l">لا دليل مرجعي للسؤال<div><span class="en muted" dir="ltr">no reference evidence</span></div></div><div class="tri-img" style="width:1300px; height:150px"><img src="assets/shots/ins_free.jpg" style="width:1321px; height:1140px; left:-11px; top:-149px" alt=""></div></div></div>
+</div></div></div><div class="clip" id="r1" data-start="88.786" data-duration="4.987" data-track-index="2"><div class="inner" id="r1-in"><div class="eyebrow" id="r1-eb">الاختبار المغلق <span class="dot">·</span> <span class="en muted" dir="ltr">frozen blind test · Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B · top 4 · one run</span></div>
+<div class="abs center" id="r1-n" style="top:205px"><span class="mega teal" id="r1-num" dir="ltr">0</span></div>
+<div class="abs center" id="r1-l" style="top:470px"><span class="h2">سؤالًا مغلقًا</span> <span class="en muted big" dir="ltr">blind questions, written by the team</span></div>
+<div class="abs" id="r1-pdf" style="left:1000px; top:600px; width:560px"><div class="blk"><div class="blk-n mono">93</div>
+  <div class="blk-t">من ملفات PDF، منها 69 لها إجابة</div><div class="blk-e en muted" dir="ltr">PDF · 69 answerable</div></div></div>
+<div class="abs" id="r1-web" style="left:360px; top:600px; width:560px"><div class="blk"><div class="blk-n mono">173</div>
+  <div class="blk-t">من صفحات الويب، منها 140 لها إجابة</div><div class="blk-e en muted" dir="ltr">Web · 140 answerable</div></div></div>
+<div class="abs center" id="r1-chips" style="top:812px"><span class="chip">جُمِّدت ببصمة SHA-256 قبل أي تشغيل <span class="en muted" dir="ltr">hashed and frozen before any run</span></span><span class="chip">خطة تحليل مسجّلة مسبقًا <span class="en muted" dir="ltr">pre-registered analysis plan</span></span></div></div></div><div class="clip" id="r2" data-start="93.273" data-duration="14.074" data-track-index="1"><div class="inner" id="r2-in"><div class="eyebrow" id="r2-eb">الاختبار المغلق <span class="dot">·</span> <span class="en muted" dir="ltr">frozen blind test · Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B · top 4 · one run</span></div>
+<div class="abs center" id="r2-t" style="top:150px"><span class="h2">وجد الدليل الصحيح ضمن أفضل 4 مقاطع</span>
+  <div><span class="en muted big" dir="ltr">Found the right evidence in the top 4 passages (hit@4)</span></div></div>
+<div class="legend" id="r2-leg" style="left:120px; top:162px"><span class="sw std"></span><span class="en" dir="ltr">Standard</span> <span class="sw mz"></span><span class="en" dir="ltr">Mizan-lite</span></div>
+<div class="axis" style="left:240px; top:770px; width:1440px"></div>
+<div class="vbar" id="b-pdf-s" style="left:1340px; top:525px; height:245px; background:#a3b0c4"></div><div class="vval mono" id="b-pdf-s-v" style="left:1320px; top:471px">68.1%</div><div class="vlab" id="b-pdf-s-l" style="left:1310px; top:782px">القياسي</div><div class="vbar" id="b-pdf-m" style="left:1110px; top:483px; height:287px; background:#6cc4bd"></div><div class="vval mono" id="b-pdf-m-v" style="left:1090px; top:429px">79.7%</div><div class="vlab" id="b-pdf-m-l" style="left:1080px; top:782px">ميزان-لايت</div>
+<div class="vbar" id="b-web-s" style="left:650px; top:508px; height:262px; background:#a3b0c4"></div><div class="vval mono" id="b-web-s-v" style="left:630px; top:454px">72.9%</div><div class="vlab" id="b-web-s-l" style="left:620px; top:782px">القياسي</div><div class="vbar" id="b-web-m" style="left:420px; top:505px; height:265px; background:#6cc4bd"></div><div class="vval mono" id="b-web-m-v" style="left:400px; top:451px">73.6%</div><div class="vlab" id="b-web-m-l" style="left:390px; top:782px">ميزان-لايت</div>
+<div class="grp" id="g-pdf" style="left:1060px; top:828px; width:520px">ملفات PDF <span class="mono muted" dir="ltr">n = 69</span></div>
+<div class="grp" id="g-web" style="left:370px; top:828px; width:520px">الويب <span class="mono muted" dir="ltr">n = 140</span></div>
+<div class="delta" id="d-pdf" style="left:1080px; top:268px; width:480px"><div class="d-big teal" dir="ltr">+11.6 pts</div>
+  <div class="d-ci mono">95% CI [+2.9, +21.7] · pre-specified setting</div></div>
+<div class="delta" id="d-web" style="left:390px; top:268px; width:480px"><div class="d-big std" dir="ltr">+0.7 pts</div>
+  <div class="d-ci mono">CI [+0.0, +2.1] · غير مميّز إحصائيًّا</div></div>
+<div class="foot" id="d-titles" style="left:960px; top:878px; width:720px">مع عناوين اللوائح يضيق الفرق: <span class="num" dir="ltr">81.2% → 85.5% (+4.3)</span> غير مميّز
+  <span class="en muted" dir="ltr">with regulation titles: 81.2% → 85.5%, +4.3, not distinguishable</span></div></div></div><div class="clip" id="r3" data-start="106.847" data-duration="5.843" data-track-index="2"><div class="inner" id="r3-in"><div class="eyebrow" id="r3-eb">الاختبار المغلق <span class="dot">·</span> <span class="en muted" dir="ltr">frozen blind test · Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B · top 4 · one run</span></div>
+<div class="abs center" id="r3-n" style="top:190px"><span class="mega teal" id="r3-num" dir="ltr">0%</span></div>
+<div class="abs center" id="r3-l" style="top:452px"><span class="h2">رموز التضمين في فهرس ملفات PDF</span>
+  <div><span class="en muted big" dir="ltr">embedding tokens in the PDF index · 8 regulations</span></div></div>
+<div class="hb-row" id="hb-s" style="top:620px"><span class="hb-name">□ القياسي</span><div class="hb-track"><div class="hb" id="hb-s-b" style="width:1100px; background:#a3b0c4"></div></div><span class="hb-v mono">72,706</span></div>
+<div class="hb-row" id="hb-m" style="top:700px"><span class="hb-name">◆ ميزان-لايت</span><div class="hb-track"><div class="hb" id="hb-m-b" style="width:751px; background:#6cc4bd"></div></div><span class="hb-v mono">49,619</span></div>
+<div class="abs center" id="r3-sub" style="top:778px">ومدخل النموذج لكل سؤال من ملفات <span class="num" dir="ltr">PDF</span> <span class="dot">·</span> <span class="num" dir="ltr">1,333 → 1,122 tokens (−15.9%)</span>
+  <div><span class="en muted" dir="ltr">generator input per PDF question</span></div></div>
+<div class="abs center foot2" id="r3-dis" style="top:892px"><span class="en muted" dir="ltr">Same content in fewer tokens (kashida removed). No latency or cost saving is claimed. With chunk titles the index is −30.5%.</span></div></div></div><div class="clip" id="r4" data-start="112.19" data-duration="7.886" data-track-index="1"><div class="inner" id="r4-in"><div class="eyebrow" id="r4-eb">الاختبار المغلق <span class="dot">·</span> <span class="en muted" dir="ltr">frozen blind test · Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B · top 4 · one run</span></div>
+<div class="abs center" id="r4-t" style="top:150px"><span class="h2">تقييم بشري أعمى للإجابات</span>
+  <div><span class="en muted" dir="ltr">Blind human grading: two team graders, a third settled 79 disagreements · κ 0.65 (PDF) / 0.79 (web)</span></div></div>
+<div class="abs" id="r4-ax" style="left:300px; top:322px; width:1140px; text-align:center"><span class="en muted" dir="ltr">difference in correct answers, points · Mizan-lite − Standard</span></div>
+<div class="ip" id="ip4" dir="ltr"><div class="ip-axis" style="left:300px; width:1140px; top:422px"></div><div class="tick" style="left:300px; top:390px">-15</div><div class="tick" style="left:490px; top:390px">-10</div><div class="tick" style="left:680px; top:390px">-5</div><div class="tick zero" style="left:870px; top:390px">0</div><div class="tick" style="left:1060px; top:390px">+5</div><div class="tick" style="left:1250px; top:390px">+10</div><div class="tick" style="left:1440px; top:390px">+15</div><div class="ip-zero" style="left:870px; top:420px; height:350px"></div><div class="ip-margin" style="left:490px; top:420px; height:350px"></div><div class="ip-mlab" style="left:340px; top:776px">no-loss margin −10</div><div class="ip-row" id="ip-web"><div class="ip-lab" style="left:300px; top:428px; width:1140px" dir="rtl">الويب <span class="en muted">web, n = 140 · correct 77.9% → 80.7%</span></div><div class="ip-ci" style="left:843px; width:296px; top:480px; background:#6cc4bd"></div><div class="ip-pt" style="left:967px; top:469px; background:#6cc4bd"></div><div class="ip-val mono" style="left:820px; top:500px">+2.9 [-0.7, +7.1]</div><div class="ip-badge" style="left:1470px; top:454px; border-color:#6cc4bd; color:#6cc4bd" dir="rtl">لا خسارة <span class="en" dir="ltr">no loss</span></div></div><div class="ip-row" id="ip-pdf"><div class="ip-lab" style="left:300px; top:598px; width:1140px" dir="rtl">ملفات PDF <span class="en muted">PDF, n = 69 · correct 75.4% → 76.8%</span></div><div class="ip-ci" style="left:486px; width:878px; top:650px; background:#a3b0c4"></div><div class="ip-pt" style="left:910px; top:639px; background:#a3b0c4"></div><div class="ip-val mono" style="left:763px; top:670px">+1.4 [-10.1, +13.0]</div><div class="ip-badge" style="left:1470px; top:624px; border-color:#a3b0c4; color:#a3b0c4" dir="rtl">غير مميّز <span class="en" dir="ltr">not distinguishable</span></div></div></div>
+<div class="abs center" id="r4-ref" style="top:842px">ورفضٌ صحيح لأسئلة PDF لا جواب لها في الوثائق: <span class="num" dir="ltr">20/24 → 23/24</span>
+  <div><span class="en muted" dir="ltr">correct refusals of unanswerable PDF questions</span></div></div></div></div><div class="clip" id="r5" data-start="119.576" data-duration="5.138" data-track-index="2"><div class="inner" id="r5-in"><div class="eyebrow" id="r5-eb">الاختبار المغلق <span class="dot">·</span> <span class="en muted" dir="ltr">frozen blind test · Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B · top 4 · one run</span></div>
+<div class="abs center" id="r5-t" style="top:150px"><span class="h2">ضبط نموذج التضمين بـ LoRA</span>
+  <div><span class="en muted big" dir="ltr">LoRA fine-tuning of Qwen3-Embedding · hit@4 difference, points (adapter − base)</span></div></div>
+<div class="ip" id="ip5" dir="ltr"><div class="ip-axis" style="left:300px; width:1140px; top:422px"></div><div class="tick" style="left:300px; top:390px">-10</div><div class="tick" style="left:414px; top:390px">-5</div><div class="tick zero" style="left:528px; top:390px">0</div><div class="tick" style="left:642px; top:390px">+5</div><div class="tick" style="left:756px; top:390px">+10</div><div class="tick" style="left:870px; top:390px">+15</div><div class="tick" style="left:984px; top:390px">+20</div><div class="tick" style="left:1098px; top:390px">+25</div><div class="tick" style="left:1212px; top:390px">+30</div><div class="tick" style="left:1326px; top:390px">+35</div><div class="tick" style="left:1440px; top:390px">+40</div><div class="ip-zero" style="left:528px; top:420px; height:350px"></div><div class="ip-row" id="ip-dev"><div class="ip-lab" style="left:300px; top:428px; width:1140px" dir="rtl">أسئلة تطوير بأسلوب بيانات التدريب <span class="en muted">development questions in the training style, n = 45</span></div><div class="ip-ci" style="left:681px; width:709px; top:480px; background:#e9c46a"></div><div class="ip-pt" style="left:1021px; top:469px; background:#e9c46a"></div><div class="ip-val mono" style="left:874px; top:500px">+22.2 [+6.7, +37.8]</div><div class="ip-badge" style="left:1470px; top:454px; border-color:#e9c46a; color:#e9c46a" dir="rtl">تحسّن <span class="en" dir="ltr">gain</span></div></div><div class="ip-row" id="ip-blind"><div class="ip-lab" style="left:300px; top:598px; width:1140px" dir="rtl">الأسئلة المغلقة من ملفات PDF <span class="en muted">blind PDF questions, n = 69</span></div><div class="ip-ci" style="left:364px; width:394px; top:650px; background:#a3b0c4"></div><div class="ip-pt" style="left:547px; top:639px; background:#a3b0c4"></div><div class="ip-val mono" style="left:400px; top:670px">+1.4 [-7.2, +10.1]</div><div class="ip-badge" style="left:1470px; top:624px; border-color:#a3b0c4; color:#a3b0c4" dir="rtl">لم تثبت فائدة <span class="en" dir="ltr">not shown</span></div></div></div>
+<div class="abs center" id="r5-v" style="top:820px"><span class="pill">التحسّن لم يصمد على الأسئلة المغلقة، فبقي النموذج الأساسي <span class="en" dir="ltr">the gain did not hold on blind questions: base model kept</span></span></div></div></div><div class="clip" id="s7" data-start="124.214" data-duration="15.468" data-track-index="1"><div class="inner" id="s7-in"><div class="take" id="tk0" style="top:318px"><span class="tk-i" style="color:#6cc4bd">✓</span><div class="tk-t"><div class="tk-a">يساعد حيث يتلف النص</div><span class="en muted big" dir="ltr">helps where the text is damaged: PDF retrieval +11.6 points</span></div></div><div class="take" id="tk1" style="top:468px"><span class="tk-i" style="color:#a3b0c4">=</span><div class="tk-t"><div class="tk-a">ولا يضرّ حيث يسلم</div><span class="en muted big" dir="ltr">does no harm where it is clean: web, no difference</span></div></div><div class="take" id="tk2" style="top:618px"><span class="tk-i" style="color:#e9c46a"><svg id="tk-logo" class="logo" viewBox="0 0 40 28" width="70" height="49" aria-hidden="true"><rect x="19" y="5" width="2" height="19" rx="1" fill="#edece7" opacity=".45"/><rect x="13" y="24" width="14" height="2.4" rx="1.2" fill="#edece7" opacity=".45"/><g id="tk-logo-beam" class="beam"><line id="tk-logo-bar" x1="5" y1="5" x2="35" y2="5" stroke="#6cc4bd" stroke-width="2.4" stroke-linecap="round" pathLength="1"/><path d="M6 5 2.5 15M6 5l3.5 10M34 5l-3.5 10M34 5l3.5 10" stroke="#edece7" stroke-width="1" opacity=".5"/><path d="M1.5 15h9a4.5 4.5 0 0 1-9 0z" fill="none" stroke="#a3b0c4" stroke-width="1.6"/><path d="M29.5 15h9a4.5 4.5 0 0 1-9 0z" fill="rgba(108,196,189,.25)" stroke="#6cc4bd" stroke-width="1.6"/></g><circle cx="20" cy="5" r="2.6" fill="#6cc4bd"/></svg></span><div class="tk-t"><div class="tk-a">والنتائج من اختبارٍ مغلق</div><span class="en muted big" dir="ltr">results from a frozen blind test, with 95% intervals</span></div></div>
+<div class="abs center" id="cl-logo" style="top:170px"><svg id="cl-svg" class="logo" viewBox="0 0 40 28" width="230" height="161" aria-hidden="true"><rect x="19" y="5" width="2" height="19" rx="1" fill="#edece7" opacity=".45"/><rect x="13" y="24" width="14" height="2.4" rx="1.2" fill="#edece7" opacity=".45"/><g id="cl-svg-beam" class="beam"><line id="cl-svg-bar" x1="5" y1="5" x2="35" y2="5" stroke="#6cc4bd" stroke-width="2.4" stroke-linecap="round" pathLength="1"/><path d="M6 5 2.5 15M6 5l3.5 10M34 5l-3.5 10M34 5l3.5 10" stroke="#edece7" stroke-width="1" opacity=".5"/><path d="M1.5 15h9a4.5 4.5 0 0 1-9 0z" fill="none" stroke="#a3b0c4" stroke-width="1.6"/><path d="M29.5 15h9a4.5 4.5 0 0 1-9 0z" fill="rgba(108,196,189,.25)" stroke="#6cc4bd" stroke-width="1.6"/></g><circle cx="20" cy="5" r="2.6" fill="#6cc4bd"/></svg></div>
+<div class="abs center" id="cl-motto" style="top:345px"><span class="motto">نقيسُ، ولا نفترض.</span></div>
+<div class="abs center" id="cl-motto-en" style="top:500px"><span class="en big2" dir="ltr">We measure. We don&#x27;t assume.</span></div>
+<div class="abs center" id="cl-team" style="top:640px"><span class="team">فيصل الغامدي · أحمد الفائدة · ناصر الخليوي</span></div>
+<div class="abs center" id="cl-team-en" style="top:700px"><span class="en muted big" dir="ltr">Faisal Alghamdi · Ahmad Al Faida · Nasser Alkhaliwi</span></div>
+<div class="abs center" id="cl-org" style="top:770px">أكاديمية طويق · مشروع تخرّج في الذكاء الاصطناعي التوليدي · 2026 <span class="en muted" dir="ltr">Tuwaiq Academy · Gen AI capstone</span></div>
+<div class="abs" id="cl-black" style="left:0; top:0; width:1920px; height:1080px; background:#000"></div></div></div>
+<div id="top"><div id="chaps"><div class="chap" id="chap0"><span class="c-n mono">01</span><span class="c-a">المشكلة</span><span class="en muted" dir="ltr">The problem</span></div><div class="chap" id="chap1"><span class="c-n mono">02</span><span class="c-a">الفكرة</span><span class="en muted" dir="ltr">The idea</span></div><div class="chap" id="chap2"><span class="c-n mono">03</span><span class="c-a">كيف يعمل</span><span class="en muted" dir="ltr">How it works</span></div><div class="chap" id="chap3"><span class="c-n mono">04</span><span class="c-a">المنتج</span><span class="en muted" dir="ltr">The product</span></div><div class="chap" id="chap4"><span class="c-n mono">05</span><span class="c-a">Mizan Insights</span></div><div class="chap" id="chap5"><span class="c-n mono">06</span><span class="c-a">النتائج</span><span class="en muted" dir="ltr">Results</span></div><div class="chap" id="chap6"><span class="c-n mono">07</span><span class="c-a">الخلاصة</span><span class="en muted" dir="ltr">Takeaway</span></div></div><div id="mark"><svg id="mk" class="logo" viewBox="0 0 40 28" width="46" height="32" aria-hidden="true"><rect x="19" y="5" width="2" height="19" rx="1" fill="#edece7" opacity=".45"/><rect x="13" y="24" width="14" height="2.4" rx="1.2" fill="#edece7" opacity=".45"/><g id="mk-beam" class="beam"><line id="mk-bar" x1="5" y1="5" x2="35" y2="5" stroke="#6cc4bd" stroke-width="2.4" stroke-linecap="round" pathLength="1"/><path d="M6 5 2.5 15M6 5l3.5 10M34 5l-3.5 10M34 5l3.5 10" stroke="#edece7" stroke-width="1" opacity=".5"/><path d="M1.5 15h9a4.5 4.5 0 0 1-9 0z" fill="none" stroke="#a3b0c4" stroke-width="1.6"/><path d="M29.5 15h9a4.5 4.5 0 0 1-9 0z" fill="rgba(108,196,189,.25)" stroke="#6cc4bd" stroke-width="1.6"/></g><circle cx="20" cy="5" r="2.6" fill="#6cc4bd"/></svg><span class="mk-ar">مِيزان</span><span class="mk-en" dir="ltr">Mizan</span></div></div><div id="prog"><div class="seg"><div class="seg-f" id="seg0"></div></div><div class="seg"><div class="seg-f" id="seg1"></div></div><div class="seg"><div class="seg-f" id="seg2"></div></div><div class="seg"><div class="seg-f" id="seg3"></div></div><div class="seg"><div class="seg-f" id="seg4"></div></div><div class="seg"><div class="seg-f" id="seg5"></div></div><div class="seg"><div class="seg-f" id="seg6"></div></div></div>
+<div id="subs"><div class="sub" id="sub0" dir="ltr"><span>This is a real line from a Ministry of Tourism regulation.</span></div><div class="sub" id="sub1" dir="ltr"><span>This is how the model receives it after PDF extraction:</span></div><div class="sub" id="sub2" dir="ltr"><span>“does not exceed” turned into “al tazid”, and the negation is gone.</span></div><div class="sub" id="sub3" dir="ltr"><span>Stretched kashida letters alone fill almost a third of the tokens.</span></div><div class="sub" id="sub4" dir="ltr"><span>We built Mizan: a complete Gen AI system that answers from tourism regulations.</span></div><div class="sub" id="sub5" dir="ltr"><span>We built it twice, with the same documents and models.</span></div><div class="sub" id="sub6" dir="ltr"><span>The only difference: how the Arabic text is processed.</span></div><div class="sub" id="sub7" dir="ltr"><span>Standard only cleans whitespace. Mizan-lite repairs the extraction damage.</span></div><div class="sub" id="sub8" dir="ltr"><span>From there the paths are identical: an embedding model finds 20 passages,</span></div><div class="sub" id="sub9" dir="ltr"><span>a reranker keeps 4, and the base model, Qwen3-4B, writes the answer from them,</span></div><div class="sub" id="sub10" dir="ltr"><span>with a prompt we designed so that it cites the page or declines.</span></div><div class="sub" id="sub11" dir="ltr"><span>We ask Mizan: when must a facility request its classification certificate?</span></div><div class="sub" id="sub12" dir="ltr"><span>Standard missed the evidence and answered 60 days, from another regulation.</span></div><div class="sub" id="sub13" dir="ltr"><span>Mizan-lite found the right page: 180 days.</span></div><div class="sub" id="sub14" dir="ltr"><span>Then Mizan Insights explains the difference from facts computed by code,</span></div><div class="sub" id="sub15" dir="ltr"><span>and the explanation is checked before it is shown.</span></div><div class="sub" id="sub16" dir="ltr"><span>Here only Mizan-lite found the evidence, but it won&#x27;t judge from a single question.</span></div><div class="sub" id="sub17" dir="ltr"><span>Then we tested it on 266 blind questions.</span></div><div class="sub" id="sub18" dir="ltr"><span>On PDFs, Mizan-lite found the right evidence for 80% of questions,</span></div><div class="sub" id="sub19" dir="ltr"><span>against 68%; the gap narrows when regulation titles are added.</span></div><div class="sub" id="sub20" dir="ltr"><span>On clean web text: no difference.</span></div><div class="sub" id="sub21" dir="ltr"><span>And the PDF index is about a third smaller.</span></div><div class="sub" id="sub22" dir="ltr"><span>In blind human grading: no loss on the web;</span></div><div class="sub" id="sub23" dir="ltr"><span>the PDF difference is not statistically distinguishable.</span></div><div class="sub" id="sub24" dir="ltr"><span>LoRA fine-tuning showed no benefit, so we kept the base model.</span></div><div class="sub" id="sub25" dir="ltr"><span>The takeaway: repairing Arabic text helps where it is damaged,</span></div><div class="sub" id="sub26" dir="ltr"><span>and does no harm where it is clean.</span></div><div class="sub" id="sub27" dir="ltr"><span>Mizan: we measure; we don&#x27;t assume.</span></div></div>
+<audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="139.682" data-track-index="20" data-volume="1"></audio>
+</div>
+<script>
+var tl = gsap.timeline({ paused: true });
+tl.to('#s1-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 18.139);
+tl.fromTo('#s2-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 18.459);
+tl.to('#s2-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 32.976);
+tl.fromTo('#s3-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 33.296);
+tl.to('#s3-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 57.153);
+tl.fromTo('#s4-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 57.473);
+tl.to('#s4-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 74.705);
+tl.fromTo('#s5-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 75.025);
+tl.to('#s5-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 88.786);
+tl.fromTo('#r1-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 89.106);
+tl.to('#r1-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 93.273);
+tl.fromTo('#r2-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 93.593);
+tl.to('#r2-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 106.847);
+tl.fromTo('#r3-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 107.167);
+tl.to('#r3-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 112.19);
+tl.fromTo('#r4-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 112.51);
+tl.to('#r4-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 119.576);
+tl.fromTo('#r5-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 119.896);
+tl.to('#r5-in', {opacity: 0, duration: 0.32, ease: 'power1.in'}, 124.214);
+tl.fromTo('#s7-in', {opacity: 0}, {opacity: 1, duration: 0.45, ease: 'power1.out'}, 124.534);
+tl.fromTo('#h-src', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 0.5);
+tl.fromTo('#h-tag-off', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 1.0);
+tl.fromTo('#h-off', {opacity: 0, y: 30, x: 0}, {opacity: 1, y: 0, x: 0, duration: 1.0, ease: 'power3.out'}, 0.9);
+tl.fromTo('#h-scan', {opacity: 0, x: 0}, {opacity: 1, duration: 0.15}, 9.724);
+tl.to('#h-scan', {x: -1080, duration: 0.75, ease: 'power1.inOut'}, 9.774);
+tl.to('#h-scan', {opacity: 0, duration: 0.2}, 10.474);
+tl.to('#h-off', {opacity: 0, duration: 0.35, ease: 'power2.in'}, 10.074);
+tl.to('#h-tag-off', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 10.074);
+tl.fromTo('#h-ext', {opacity: 0}, {opacity: 1, duration: 0.35}, 10.174);
+tl.fromTo('#h-tag-ext', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 10.324);
+tl.fromTo('#h-lost', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 11.481);
+tl.to('#h-src', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 12.648);
+tl.to('#h-tag-ext', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 12.648);
+tl.to('#h-ext', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 12.648);
+tl.to('#h-lost', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 12.648);
+tl.fromTo('#k-cap', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 12.948);
+tl.fromTo('#k-line', {opacity: 0, y: 20, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 13.048);
+tl.to('#k-line .k', {color: '#e9c46a', textShadow: '0 0 18px rgba(233,196,106,.65)', duration: 0.6, stagger: 0.04}, 13.698);
+tl.fromTo('#k-bar', {opacity: 0, y: 18, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 13.898);
+tl.fromTo('#k-fill', {width: '0%'}, {width: '29.7%', duration: 1.1, ease: 'power2.out'}, 16.374);
+(function(){ var o = {v: 0}; var el = document.querySelector('#k-pct'); tl.to(o, {v: 29.7, duration: 1.1, ease: 'power2.out', onUpdate: function(){ var v = o.v.toFixed(1); if (false) v = Number(v).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}); el.textContent = '' + v + '%'; } }, 16.374); })();
+tl.fromTo('#rv-logo-bar', {strokeDasharray: 1, strokeDashoffset: 1}, {strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut'}, 18.289);
+tl.fromTo('#rv-logo-wrap', {opacity: 0, y: 20, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.9, ease: 'power3.out'}, 18.239);
+tl.fromTo('#rv-logo-beam', {rotation: -7, svgOrigin: '20 5'}, {rotation: 0, svgOrigin: '20 5', duration: 1.6, ease: 'elastic.out(1, 0.55)'}, 18.639);
+tl.fromTo('#rv-name', {opacity: 0, y: 30, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.9, ease: 'power3.out'}, 18.889);
+tl.fromTo('#rv-latin', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 19.189);
+tl.fromTo('#rv-tag', {opacity: 0, y: 18, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 19.856);
+tl.fromTo('#rv-tag-en', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 20.106);
+tl.fromTo('#rvc0', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 22.804);
+tl.fromTo('#rvc1', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 23.024);
+tl.fromTo('#rvc2', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 23.244);
+tl.to('#rv-name', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 25.172);
+tl.to('#rv-latin', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 25.172);
+tl.to('#rv-tag', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 25.172);
+tl.to('#rv-tag-en', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 25.172);
+tl.to('#rv-chips', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 25.172);
+tl.to('#rv-logo-wrap', {y: -95, scale: 0.62, duration: 0.8, ease: 'power3.inOut'}, 25.222);
+tl.fromTo('#ch-std', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 25.572);
+tl.fromTo('#ch-mz', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 25.722);
+tl.fromTo('#cr0', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 26.959);
+tl.fromTo('#cr1', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 27.239);
+tl.fromTo('#cr2', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 27.519);
+tl.fromTo('#cr3', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 27.799);
+tl.fromTo('#cr-diff', {opacity: 0, y: 18, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 28.85);
+tl.fromTo('#cr-only', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 29.45);
+tl.to('#rv-logo-beam', {rotation: 4, svgOrigin: '20 5', duration: 1.2, ease: 'power2.inOut'}, 29.15);
+tl.fromTo('#ln-std', {opacity: 0, y: 20, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 33.276);
+tl.fromTo('#ln-mz', {opacity: 0, y: 20, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 36.507);
+tl.fromTo('#pc0', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.45, ease: 'power3.out'}, 37.854);
+tl.fromTo('#pc1', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.45, ease: 'power3.out'}, 38.174);
+tl.fromTo('#pc2', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.45, ease: 'power3.out'}, 38.494);
+tl.fromTo('#pc3', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.45, ease: 'power3.out'}, 38.814);
+tl.fromTo('#pc4', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.45, ease: 'power3.out'}, 39.134);
+tl.to('#mz-bad', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 39.734);
+tl.fromTo('#mz-good', {opacity: 0}, {opacity: 1, duration: 0.5}, 39.834);
+tl.fromTo('#bus', {scaleY: 0, transformOrigin: '50% 0%'}, {scaleY: 1, duration: 0.5, ease: 'power2.out'}, 40.164);
+tl.fromTo('#sh-head', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 40.364);
+tl.fromTo('#n0', {opacity: 0, y: 0, x: 30}, {opacity: 1, y: 0, x: 0, duration: 0.55, ease: 'power3.out'}, 40.564);
+tl.fromTo('#n0', {borderColor: '#6cc4bd'}, {borderColor: '#2c3331', duration: 1.2, immediateRender: false}, 41.164);
+tl.fromTo('#n1', {opacity: 0, y: 0, x: 30}, {opacity: 1, y: 0, x: 0, duration: 0.55, ease: 'power3.out'}, 41.867);
+tl.fromTo('#na1', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 0.35}, 41.717);
+tl.fromTo('#n1', {borderColor: '#6cc4bd'}, {borderColor: '#2c3331', duration: 1.2, immediateRender: false}, 42.467);
+tl.fromTo('#n2', {opacity: 0, y: 0, x: 30}, {opacity: 1, y: 0, x: 0, duration: 0.55, ease: 'power3.out'}, 44.14);
+tl.fromTo('#na2', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 0.35}, 43.99);
+tl.fromTo('#n2', {borderColor: '#6cc4bd'}, {borderColor: '#2c3331', duration: 1.2, immediateRender: false}, 44.74);
+tl.fromTo('#n3', {opacity: 0, y: 0, x: 30}, {opacity: 1, y: 0, x: 0, duration: 0.55, ease: 'power3.out'}, 46.737);
+tl.fromTo('#na3', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 0.35}, 46.587);
+tl.fromTo('#n3', {borderColor: '#6cc4bd'}, {borderColor: '#2c3331', duration: 1.2, immediateRender: false}, 47.337);
+tl.fromTo('#pr-card', {opacity: 0, y: 20, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 51.824);
+tl.fromTo('#ans-card', {opacity: 0, y: 20, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 55.531);
+tl.fromTo('#fr4', {opacity: 0, y: 24, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 57.203);
+tl.fromTo('#fr4-lbl', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 57.553);
+tl.set('#cam-home', {x: 190.4, y: 0.0, scale: 0.45111}, 57.153);
+tl.to('#cam-home', {x: -607.81, y: -275.77, scale: 0.76604, duration: 0.9, ease: 'power2.inOut'}, 57.803);
+tl.set('#tf0', {opacity: 1}, 58.553);
+tl.set('#tf1', {opacity: 1}, 58.795);
+tl.set('#tf0', {opacity: 0}, 58.805);
+tl.set('#tf2', {opacity: 1}, 58.836);
+tl.set('#tf1', {opacity: 0}, 58.846);
+tl.set('#tf3', {opacity: 1}, 58.878);
+tl.set('#tf2', {opacity: 0}, 58.888);
+tl.set('#tf4', {opacity: 1}, 58.92);
+tl.set('#tf3', {opacity: 0}, 58.93);
+tl.set('#tf5', {opacity: 1}, 58.961);
+tl.set('#tf4', {opacity: 0}, 58.971);
+tl.set('#tf6', {opacity: 1}, 59.003);
+tl.set('#tf5', {opacity: 0}, 59.013);
+tl.set('#tf7', {opacity: 1}, 59.045);
+tl.set('#tf6', {opacity: 0}, 59.055);
+tl.set('#tf8', {opacity: 1}, 59.086);
+tl.set('#tf7', {opacity: 0}, 59.096);
+tl.set('#tf9', {opacity: 1}, 59.128);
+tl.set('#tf8', {opacity: 0}, 59.138);
+tl.set('#tf10', {opacity: 1}, 59.17);
+tl.set('#tf9', {opacity: 0}, 59.18);
+tl.set('#tf11', {opacity: 1}, 59.211);
+tl.set('#tf10', {opacity: 0}, 59.221);
+tl.set('#tf12', {opacity: 1}, 59.253);
+tl.set('#tf11', {opacity: 0}, 59.263);
+tl.set('#tf13', {opacity: 1}, 59.295);
+tl.set('#tf12', {opacity: 0}, 59.305);
+tl.set('#tf14', {opacity: 1}, 59.336);
+tl.set('#tf13', {opacity: 0}, 59.346);
+tl.set('#tf15', {opacity: 1}, 59.378);
+tl.set('#tf14', {opacity: 0}, 59.388);
+tl.set('#tf16', {opacity: 1}, 59.42);
+tl.set('#tf15', {opacity: 0}, 59.43);
+tl.set('#tf17', {opacity: 1}, 59.461);
+tl.set('#tf16', {opacity: 0}, 59.471);
+tl.set('#tf18', {opacity: 1}, 59.503);
+tl.set('#tf17', {opacity: 0}, 59.513);
+tl.set('#tf19', {opacity: 1}, 59.545);
+tl.set('#tf18', {opacity: 0}, 59.555);
+tl.set('#tf20', {opacity: 1}, 59.586);
+tl.set('#tf19', {opacity: 0}, 59.596);
+tl.set('#tf21', {opacity: 1}, 59.628);
+tl.set('#tf20', {opacity: 0}, 59.638);
+tl.set('#tf22', {opacity: 1}, 59.67);
+tl.set('#tf21', {opacity: 0}, 59.68);
+tl.set('#tf23', {opacity: 1}, 59.711);
+tl.set('#tf22', {opacity: 0}, 59.721);
+tl.set('#tf24', {opacity: 1}, 59.753);
+tl.set('#tf23', {opacity: 0}, 59.763);
+tl.set('#tf25', {opacity: 1}, 59.795);
+tl.set('#tf24', {opacity: 0}, 59.805);
+tl.set('#tf26', {opacity: 1}, 59.836);
+tl.set('#tf25', {opacity: 0}, 59.846);
+tl.set('#tf27', {opacity: 1}, 59.878);
+tl.set('#tf26', {opacity: 0}, 59.888);
+tl.set('#tf28', {opacity: 1}, 59.92);
+tl.set('#tf27', {opacity: 0}, 59.93);
+tl.set('#tf29', {opacity: 1}, 59.961);
+tl.set('#tf28', {opacity: 0}, 59.971);
+tl.set('#tf30', {opacity: 1}, 60.003);
+tl.set('#tf29', {opacity: 0}, 60.013);
+tl.set('#tf31', {opacity: 1}, 60.045);
+tl.set('#tf30', {opacity: 0}, 60.055);
+tl.set('#tf32', {opacity: 1}, 60.086);
+tl.set('#tf31', {opacity: 0}, 60.096);
+tl.set('#tf33', {opacity: 1}, 60.128);
+tl.set('#tf32', {opacity: 0}, 60.138);
+tl.set('#tf34', {opacity: 1}, 60.17);
+tl.set('#tf33', {opacity: 0}, 60.18);
+tl.set('#tf35', {opacity: 1}, 60.211);
+tl.set('#tf34', {opacity: 0}, 60.221);
+tl.set('#tf36', {opacity: 1}, 60.253);
+tl.set('#tf35', {opacity: 0}, 60.263);
+tl.set('#tf37', {opacity: 1}, 60.295);
+tl.set('#tf36', {opacity: 0}, 60.305);
+tl.set('#tf38', {opacity: 1}, 60.336);
+tl.set('#tf37', {opacity: 0}, 60.346);
+tl.set('#tf39', {opacity: 1}, 60.378);
+tl.set('#tf38', {opacity: 0}, 60.388);
+tl.set('#tf40', {opacity: 1}, 60.42);
+tl.set('#tf39', {opacity: 0}, 60.43);
+tl.set('#tf41', {opacity: 1}, 60.461);
+tl.set('#tf40', {opacity: 0}, 60.471);
+tl.set('#tf42', {opacity: 1}, 60.503);
+tl.set('#tf41', {opacity: 0}, 60.513);
+tl.set('#tf43', {opacity: 1}, 60.545);
+tl.set('#tf42', {opacity: 0}, 60.555);
+tl.set('#tf44', {opacity: 1}, 60.586);
+tl.set('#tf43', {opacity: 0}, 60.596);
+tl.set('#tf45', {opacity: 1}, 60.628);
+tl.set('#tf44', {opacity: 0}, 60.638);
+tl.set('#tf46', {opacity: 1}, 60.67);
+tl.set('#tf45', {opacity: 0}, 60.68);
+tl.set('#tf47', {opacity: 1}, 60.711);
+tl.set('#tf46', {opacity: 0}, 60.721);
+tl.set('#tf48', {opacity: 1}, 60.753);
+tl.set('#tf47', {opacity: 0}, 60.763);
+tl.set('#tf49', {opacity: 1}, 60.795);
+tl.set('#tf48', {opacity: 0}, 60.805);
+tl.set('#tf50', {opacity: 1}, 60.836);
+tl.set('#tf49', {opacity: 0}, 60.846);
+tl.set('#tf51', {opacity: 1}, 60.878);
+tl.set('#tf50', {opacity: 0}, 60.888);
+tl.set('#tf52', {opacity: 1}, 60.92);
+tl.set('#tf51', {opacity: 0}, 60.93);
+tl.set('#tf53', {opacity: 1}, 60.961);
+tl.set('#tf52', {opacity: 0}, 60.971);
+tl.set('#tf54', {opacity: 1}, 61.003);
+tl.set('#tf53', {opacity: 0}, 61.013);
+tl.set('#tf55', {opacity: 1}, 61.045);
+tl.set('#tf54', {opacity: 0}, 61.055);
+tl.set('#tf56', {opacity: 1}, 61.086);
+tl.set('#tf55', {opacity: 0}, 61.096);
+tl.set('#cam-ready', {x: -607.81, y: -275.77, scale: 0.76604}, 61.328);
+tl.fromTo('#cam-ready', {opacity: 0}, {opacity: 1, duration: 0.35}, 61.328);
+tl.to('#cam-ready', {x: -694.68, y: -519.68, scale: 0.812, duration: 0.8, ease: 'power2.inOut'}, 61.578);
+tl.fromTo('#hl-run', {opacity: 0, scale: 1.08}, {opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out'}, 62.078);
+tl.set('#cam-load', {x: -221.05, y: 37.58, scale: 0.73684}, 62.678);
+tl.set('#cam-load', {opacity: 1}, 62.678);
+tl.set('#cam-ready', {opacity: 0}, 62.698);
+tl.set('#cam-home', {opacity: 0}, 62.698);
+tl.set('#cam-ans', {x: 0.0, y: 26.3, scale: 0.77491}, 63.378);
+tl.set('#cam-ans', {opacity: 1}, 63.378);
+tl.set('#cam-load', {opacity: 0}, 63.398);
+tl.to('#cam-ans', {x: -1667.65, y: -505.03, scale: 1.54412, duration: 1.2, ease: 'power2.inOut'}, 63.623);
+tl.fromTo(['#hl-std', '#hl-stdx'], {opacity: 0}, {opacity: 1, duration: 0.4, stagger: 0.3}, 64.723);
+tl.fromTo('#n-std', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 64.923);
+tl.to('#n-std', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 67.753);
+tl.to('#fr4-lbl', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 63.623);
+tl.to('#cam-ans', {x: 0.0, y: -505.03, scale: 1.54412, duration: 1.2, ease: 'power2.inOut'}, 67.853);
+tl.fromTo('#hl-mz', {opacity: 0}, {opacity: 1, duration: 0.4}, 68.953);
+tl.fromTo('#n-mz', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 69.053);
+tl.to('#n-mz', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 71.775);
+tl.to('#cam-ans', {x: 149.8, y: -1116.5, scale: 1.26875, duration: 1.1, ease: 'power2.inOut'}, 71.975);
+tl.fromTo('#hl-gold', {opacity: 0}, {opacity: 1, duration: 0.4}, 72.775);
+tl.fromTo('#n-gold', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 72.875);
+tl.fromTo('#fr5', {opacity: 0, y: 24, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 74.755);
+tl.set('#cam-ins', {x: 305.82, y: 0.0, scale: 0.51069}, 74.705);
+tl.to('#cam-ins', {x: 88.36, y: -337.73, scale: 0.71858, duration: 1.0, ease: 'power2.inOut'}, 76.857);
+tl.fromTo('#st0', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 77.057);
+tl.fromTo(['#hl-facts', '#hl-fchips'], {opacity: 0}, {opacity: 1, duration: 0.4, stagger: 0.25}, 77.557);
+tl.to('#hl-facts', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 77.957);
+tl.to('#hl-fchips', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 77.957);
+tl.fromTo('#st1', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 78.157);
+tl.fromTo('#hl-obs', {opacity: 0}, {opacity: 1, duration: 0.4}, 78.657);
+tl.to('#cam-ins', {x: -675.6, y: -1147.89, scale: 1.12601, duration: 1.0, ease: 'power2.inOut'}, 78.329);
+tl.to('#hl-obs', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 78.329);
+tl.fromTo('#st2', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 78.529);
+tl.fromTo('#hl-prov', {opacity: 0}, {opacity: 1, duration: 0.4}, 79.029);
+tl.to('#steps', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 80.744);
+tl.to('#hl-prov', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 80.744);
+tl.to('#cam-ins', {x: -1268.46, y: -594.67, scale: 1.4094, duration: 1.0, ease: 'power2.inOut'}, 80.794);
+tl.to('#hl-obs', {opacity: 1, duration: 0.4}, 81.594);
+tl.to('#hl-obs', {opacity: 0, duration: 0.3, ease: 'power2.in'}, 83.325);
+tl.to('#cam-ins', {x: 0.0, y: -140.08, scale: 0.80306, duration: 1.1, ease: 'power2.inOut'}, 83.325);
+tl.fromTo(['#hl-find', '#hl-rec'], {opacity: 0}, {opacity: 1, duration: 0.4, stagger: 0.5}, 84.125);
+tl.to('#fr5', {opacity: 0, duration: 0.4, ease: 'power2.in'}, 86.156);
+tl.fromTo('#tri-wrap', {opacity: 0, y: 18, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 86.406);
+tl.fromTo('#tri0', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 86.556);
+tl.fromTo('#tri1', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 86.776);
+tl.fromTo('#tri2', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 86.996);
+tl.fromTo('#r1-eb', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 88.986);
+tl.fromTo('#r1-n', {opacity: 0, y: 20, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 89.186);
+(function(){ var o = {v: 0}; var el = document.querySelector('#r1-num'); tl.to(o, {v: 266, duration: 1.4, ease: 'power2.out', onUpdate: function(){ var v = o.v.toFixed(0); if (false) v = Number(v).toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0}); el.textContent = '' + v + ''; } }, 89.286); })();
+tl.fromTo('#r1-l', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 89.886);
+tl.fromTo('#r1-pdf', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 90.486);
+tl.fromTo('#r1-web', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 90.736);
+tl.fromTo('#r1-chips', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 91.286);
+tl.fromTo('#r2-eb', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 93.473);
+tl.fromTo('#r2-t', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 93.473);
+tl.fromTo('#r2-leg', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 93.673);
+tl.fromTo('#g-pdf', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 93.873);
+tl.fromTo('#b-pdf-s', {scaleY: 0, transformOrigin: '50% 100%'}, {scaleY: 1, duration: 0.9, ease: 'power3.out'}, 98.847);
+tl.fromTo('#b-pdf-s-v', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.4, ease: 'power3.out'}, 99.347);
+tl.fromTo('#b-pdf-s-l', {opacity: 0, y: 0, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.4, ease: 'power3.out'}, 98.847);
+tl.fromTo('#b-pdf-m', {scaleY: 0, transformOrigin: '50% 100%'}, {scaleY: 1, duration: 0.9, ease: 'power3.out'}, 94.273);
+tl.fromTo('#b-pdf-m-v', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.4, ease: 'power3.out'}, 94.773);
+tl.fromTo('#b-pdf-m-l', {opacity: 0, y: 0, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.4, ease: 'power3.out'}, 94.273);
+tl.fromTo('#d-pdf', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 99.847);
+tl.fromTo('#d-titles', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 101.062);
+tl.fromTo('#g-web', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 104.165);
+tl.fromTo('#b-web-s', {scaleY: 0, transformOrigin: '50% 100%'}, {scaleY: 1, duration: 0.9, ease: 'power3.out'}, 104.265);
+tl.fromTo('#b-web-s-v', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.4, ease: 'power3.out'}, 104.765);
+tl.fromTo('#b-web-s-l', {opacity: 0, y: 0, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.4, ease: 'power3.out'}, 104.265);
+tl.fromTo('#b-web-m', {scaleY: 0, transformOrigin: '50% 100%'}, {scaleY: 1, duration: 0.9, ease: 'power3.out'}, 104.515);
+tl.fromTo('#b-web-m-v', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.4, ease: 'power3.out'}, 105.015);
+tl.fromTo('#b-web-m-l', {opacity: 0, y: 0, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.4, ease: 'power3.out'}, 104.515);
+tl.fromTo('#d-web', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 105.165);
+tl.fromTo('#r3-eb', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 107.047);
+tl.fromTo('#r3-n', {opacity: 0, y: 20, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 107.347);
+(function(){ var o = {v: 0}; var el = document.querySelector('#r3-num'); tl.to(o, {v: 31.8, duration: 1.2, ease: 'power2.out', onUpdate: function(){ var v = o.v.toFixed(1); if (false) v = Number(v).toLocaleString('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1}); el.textContent = '−' + v + '%'; } }, 107.447); })();
+tl.fromTo('#r3-l', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 107.747);
+tl.fromTo('#hb-s', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 107.947);
+tl.fromTo('#hb-m', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 108.097);
+tl.fromTo('#hb-m-b', {width: 1100}, {width: 751, duration: 1.0, ease: 'power3.inOut'}, 108.397);
+tl.fromTo('#r3-sub', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 109.047);
+tl.fromTo('#r3-dis', {opacity: 0, y: 8, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 109.447);
+tl.fromTo('#r4-eb', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 112.39);
+tl.fromTo('#r4-t', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 112.49);
+tl.fromTo('#ip4', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 112.99);
+tl.fromTo('#r4-ax', {opacity: 0, y: 6, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 112.99);
+tl.fromTo('#ip-web', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 114.142);
+tl.fromTo('#ip-pdf', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 115.493);
+tl.fromTo('#r4-ref', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 116.893);
+tl.fromTo('#r5-eb', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.5, ease: 'power3.out'}, 119.776);
+tl.fromTo('#r5-t', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 119.876);
+tl.fromTo('#ip5', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 120.276);
+tl.fromTo('#ip-dev', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 120.576);
+tl.fromTo('#ip-blind', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 121.376);
+tl.fromTo('#r5-v', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 121.518);
+tl.fromTo('#tk0', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 125.014);
+tl.fromTo('#tk1', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 125.914);
+tl.fromTo('#tk2', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.6, ease: 'power3.out'}, 126.814);
+tl.to('#tk0', {opacity: 0, duration: 0.35, ease: 'power2.in'}, 131.018);
+tl.to('#tk1', {opacity: 0, duration: 0.35, ease: 'power2.in'}, 131.018);
+tl.to('#tk2', {opacity: 0, duration: 0.35, ease: 'power2.in'}, 131.018);
+tl.fromTo('#cl-logo', {opacity: 0, y: 16, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 131.318);
+tl.fromTo('#cl-svg-beam', {rotation: -6, svgOrigin: '20 5'}, {rotation: 0, svgOrigin: '20 5', duration: 1.8, ease: 'elastic.out(1, 0.5)'}, 131.518);
+tl.fromTo('#cl-motto', {opacity: 0, y: 24, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.9, ease: 'power3.out'}, 131.518);
+tl.fromTo('#cl-motto-en', {opacity: 0, y: 14, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.8, ease: 'power3.out'}, 132.018);
+tl.fromTo('#cl-team', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 136.502);
+tl.fromTo('#cl-team-en', {opacity: 0, y: 12, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 136.702);
+tl.fromTo('#cl-org', {opacity: 0, y: 10, x: 0}, {opacity: 1, y: 0, x: 0, duration: 0.7, ease: 'power3.out'}, 137.002);
+tl.fromTo('#cl-black', {opacity: 0}, {opacity: 1, duration: 1.0, ease: 'power1.in'}, 138.582);
+tl.fromTo('#chap0', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.5, ease: 'power2.out'}, 0.25);
+tl.to('#chap0', {opacity: 0, duration: 0.3}, 18.089);
+tl.fromTo('#seg0', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 18.139, ease: 'none'}, 0.0);
+tl.fromTo('#chap1', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.5, ease: 'power2.out'}, 18.389);
+tl.to('#chap1', {opacity: 0, duration: 0.3}, 32.926);
+tl.fromTo('#seg1', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 14.837, ease: 'none'}, 18.139);
+tl.fromTo('#chap2', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.5, ease: 'power2.out'}, 33.226);
+tl.to('#chap2', {opacity: 0, duration: 0.3}, 57.103);
+tl.fromTo('#seg2', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 24.177, ease: 'none'}, 32.976);
+tl.fromTo('#chap3', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.5, ease: 'power2.out'}, 57.403);
+tl.to('#chap3', {opacity: 0, duration: 0.3}, 74.655);
+tl.fromTo('#seg3', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 17.552, ease: 'none'}, 57.153);
+tl.fromTo('#chap4', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.5, ease: 'power2.out'}, 74.955);
+tl.to('#chap4', {opacity: 0, duration: 0.3}, 88.736);
+tl.fromTo('#seg4', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 14.081, ease: 'none'}, 74.705);
+tl.fromTo('#chap5', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.5, ease: 'power2.out'}, 89.036);
+tl.to('#chap5', {opacity: 0, duration: 0.3}, 124.164);
+tl.fromTo('#seg5', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 35.428, ease: 'none'}, 88.786);
+tl.fromTo('#chap6', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: 0.5, ease: 'power2.out'}, 124.464);
+tl.fromTo('#seg6', {scaleX: 0, transformOrigin: '100% 50%'}, {scaleX: 1, duration: 15.468, ease: 'none'}, 124.214);
+tl.to(['#top', '#prog'], {opacity: 0, duration: 0.6}, 131.118);
+tl.set('#sub0', {opacity: 1}, 0.8);
+tl.set('#sub0', {opacity: 0}, 5.216);
+tl.set('#sub1', {opacity: 1}, 5.256);
+tl.set('#sub1', {opacity: 0}, 8.341);
+tl.set('#sub2', {opacity: 1}, 8.381);
+tl.set('#sub2', {opacity: 0}, 12.768);
+tl.set('#sub3', {opacity: 1}, 13.198);
+tl.set('#sub3', {opacity: 0}, 17.509);
+tl.set('#sub4', {opacity: 1}, 18.739);
+tl.set('#sub4', {opacity: 0}, 25.632);
+tl.set('#sub5', {opacity: 1}, 25.672);
+tl.set('#sub5', {opacity: 0}, 28.83);
+tl.set('#sub6', {opacity: 1}, 28.87);
+tl.set('#sub6', {opacity: 0}, 32.546);
+tl.set('#sub7', {opacity: 1}, 33.476);
+tl.set('#sub7', {opacity: 0}, 40.424);
+tl.set('#sub8', {opacity: 1}, 40.464);
+tl.set('#sub8', {opacity: 0}, 45.986);
+tl.set('#sub9', {opacity: 1}, 46.026);
+tl.set('#sub9', {opacity: 0}, 51.934);
+tl.set('#sub10', {opacity: 1}, 51.974);
+tl.set('#sub10', {opacity: 0}, 56.723);
+tl.set('#sub11', {opacity: 1}, 58.353);
+tl.set('#sub11', {opacity: 0}, 62.693);
+tl.set('#sub12', {opacity: 1}, 63.823);
+tl.set('#sub12', {opacity: 0}, 69.569);
+tl.set('#sub13', {opacity: 1}, 69.609);
+tl.set('#sub13', {opacity: 0}, 73.625);
+tl.set('#sub14', {opacity: 1}, 75.155);
+tl.set('#sub14', {opacity: 0}, 78.508);
+tl.set('#sub15', {opacity: 1}, 78.548);
+tl.set('#sub15', {opacity: 0}, 81.054);
+tl.set('#sub16', {opacity: 1}, 81.094);
+tl.set('#sub16', {opacity: 0}, 86.156);
+tl.set('#sub17', {opacity: 1}, 89.286);
+tl.set('#sub17', {opacity: 0}, 93.243);
+tl.set('#sub18', {opacity: 1}, 93.673);
+tl.set('#sub18', {opacity: 0}, 99.127);
+tl.set('#sub19', {opacity: 1}, 99.167);
+tl.set('#sub19', {opacity: 0}, 103.835);
+tl.set('#sub20', {opacity: 1}, 104.265);
+tl.set('#sub20', {opacity: 0}, 106.817);
+tl.set('#sub21', {opacity: 1}, 107.247);
+tl.set('#sub21', {opacity: 0}, 110.96);
+tl.set('#sub22', {opacity: 1}, 112.59);
+tl.set('#sub22', {opacity: 0}, 115.473);
+tl.set('#sub23', {opacity: 1}, 115.513);
+tl.set('#sub23', {opacity: 0}, 118.746);
+tl.set('#sub24', {opacity: 1}, 119.976);
+tl.set('#sub24', {opacity: 0}, 123.484);
+tl.set('#sub25', {opacity: 1}, 124.814);
+tl.set('#sub25', {opacity: 0}, 128.233);
+tl.set('#sub26', {opacity: 1}, 128.273);
+tl.set('#sub26', {opacity: 0}, 131.188);
+tl.set('#sub27', {opacity: 1}, 131.518);
+tl.set('#sub27', {opacity: 0}, 136.452);
+window.__timelines["mizan"] = tl;
+</script>
+</body>
+</html>

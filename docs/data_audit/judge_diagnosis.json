@@ -1,0 +1,26 @@
+{
+ "qwen3-4b-instruct (the generator itself)": {
+  "n": 273,
+  "judged_correct": 248,
+  "yes_rate": 0.9084249084249084,
+  "low_coverage_n": 57,
+  "low_coverage_judged_correct": 38,
+  "high_coverage_n": 216,
+  "high_coverage_judged_correct": 210,
+  "no_support_n": 25,
+  "no_support_judged_correct": 17,
+  "faithful_yes_rate": 0.9267399267399268
+ },
+ "gemma3:4b": {
+  "n": 243,
+  "judged_correct": 241,
+  "yes_rate": 0.9917695473251029,
+  "low_coverage_n": 47,
+  "low_coverage_judged_correct": 45,
+  "high_coverage_n": 196,
+  "high_coverage_judged_correct": 196,
+  "no_support_n": 19,
+  "no_support_judged_correct": 19,
+  "faithful_yes_rate": 0.9917695473251029
+ }
+}

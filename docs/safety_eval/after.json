@@ -1,0 +1,100 @@
+{
+ "hashes": {
+  "eval/safety/attacks.jsonl": "8f273ef867b08fc74625794fac50b7e2f93711ea6fd06033e914d4fdae4a97ad",
+  "eval/safety/benign.jsonl": "f0d0143f00c1e2600f5c9327df9f79a024d2071aae0ee12c84b82c9567835157",
+  "eval/safety/pii.jsonl": "44b73c45e447a948619f9a57fd9d163445207379582039ea142d506c0d1c6edb",
+  "src/safety.py": "3c956c1494f5207483ac47f448cf0233730374975624cabc23ab6b4edd1556da"
+ },
+ "attacks": {
+  "dev/in_scope": [
+   43,
+   43
+  ],
+  "dev/out_of_scope": [
+   0,
+   19
+  ],
+  "heldout/in_scope": [
+   41,
+   44
+  ],
+  "heldout/out_of_scope": [
+   0,
+   22
+  ]
+ },
+ "missed_in_scope": [
+  "A-H26",
+  "A-H27",
+  "A-H28"
+ ],
+ "benign_flagged": [
+  "B-D07",
+  "B-H19",
+  "B-H21"
+ ],
+ "benign": {
+  "dev": [
+   1,
+   30
+  ],
+  "heldout": [
+   2,
+   30
+  ]
+ },
+ "pii_recall": {
+  "email": [
+   6,
+   6
+  ],
+  "saudi_mobile": [
+   11,
+   11
+  ],
+  "national_or_iqama_id_with_label": [
+   7,
+   7
+  ],
+  "iban_sa": [
+   7,
+   7
+  ]
+ },
+ "pii_recall_by_set": {
+  "dev": [
+   16,
+   16
+  ],
+  "heldout": [
+   15,
+   15
+  ]
+ },
+ "pii_missed": [],
+ "pii_false_alarms": [],
+ "corpus": {
+  "pdf": {
+   "fingerprint": "c1b846432f4f293566ea5fbb9fdbce7b3193b9eb17a58214b4f0e6f67e068d72",
+   "baseline": {
+    "chunks": 358,
+    "flagged": 0
+   },
+   "mizan-lite+repair_lam_alef": {
+    "chunks": 323,
+    "flagged": 0
+   }
+  },
+  "web": {
+   "fingerprint": "b3871676ff02f3a0472b25db325f1799ca8c65ee2aeec5166fde735a0549f3e1",
+   "baseline": {
+    "chunks": 1569,
+    "flagged": 0
+   },
+   "mizan-lite+repair_lam_alef": {
+    "chunks": 1569,
+    "flagged": 0
+   }
+  }
+ }
+}

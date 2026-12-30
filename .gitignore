@@ -1,0 +1,67 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+data/processed/
+results/
+data/raw/*
+!data/raw/.gitkeep
+finetune/out/
+finetune/*.jsonl
+*.tmp
+data/web/
+logs/
+brag-output*/
+.impeccable/
+~$*
+*.pptx
+
+# generated form with the corpus text inside
+data/blind_form/
+
+# Files that quote the source documents: team only, kept out of the public repository (README section 13).
+# They stay on the team's machines; mizan_private_eval.zip carries them between machines and into Colab.
+eval/questions.json
+eval/questions_large.json
+eval/questions_large_review.md
+eval/questions_combined.json
+eval/pdf_faq_alignment.json
+eval/questions_final_test_pdf.json
+eval/questions_final_test_web.json
+eval/blind_test/joint_authors.csv
+adjudication/p3_adjudication_input.csv
+adjudication/p3_adjudication_output.csv
+mizan_private_eval.zip
+# notebooks generated with those files embedded (rebuild locally with scripts/build_*notebook.py)
+Mizan_Arabic_RAG_Optimization.ipynb
+Mizan_Web_Evaluation_Colab.ipynb
+Mizan_Final_Colab.ipynb
+
+# run logs (local; they contain machine paths)
+*.log
+
+# project video: media, captures and intermediate audio are produced locally (see video/README.md); scripts and docs are kept
+video/*.mp4
+video/*.log
+video/capture/
+video/audit/
+video/backup_v1/
+video/composition/assets/
+video/composition/.hyperframes/
+video/narration/takes/
+video/narration/takes_clean/
+video/narration/clean/
+video/narration/*.wav
+~$*
+!docs/Mizan_Technical_Design_Final.pptx
+
+# tool caches and build outputs (the project produces none today; kept out if a tool creates them)
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+dist/
+build/
+*.egg-info/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,41 @@
+{
+ "created": "2026-10-12T18:11:46",
+ "files": {
+  "questions_final_test_pdf.json": {
+   "sha256": "5b83d599b08d397fde8014dd76f71b4f9785a0a141db620e87980a2f315a3ed0",
+   "questions": 93,
+   "answerable": 69
+  },
+  "questions_final_test_web.json": {
+   "sha256": "4ea38d39e8596d971ba78ab3b5fb1d9c2f898ed76770d102a31dd37cedc27c2d",
+   "questions": 173,
+   "answerable": 140
+  }
+ },
+ "progress": {
+  "Faisal Alghamdi, Nasser Alkhaliwi, Ahmad Al Faida (joint)": {
+   "valid": 266,
+   "pdf_answerable": 69,
+   "web_answerable": 140,
+   "unanswerable": 57,
+   "numeric": 67
+  }
+ },
+ "arms_checked": [
+  "baseline",
+  "mizan+repair_lam_alef",
+  "mizan-lite+repair_lam_alef"
+ ],
+ "corpus_fingerprints": {
+  "pdf": "c1b846432f4f293566ea5fbb9fdbce7b3193b9eb17a58214b4f0e6f67e068d72",
+  "web": "b3871676ff02f3a0472b25db325f1799ca8c65ee2aeec5166fde735a0549f3e1"
+ },
+ "contributor_files": {
+  "joint_authors.csv": "a3d46b14a11247be56b747c72e913749ad84922ddd60c6c2846373f7b053ce4f"
+ },
+ "rule": "Used once, for the final comparison. Never used to choose a prompt, preset, candidate count or adapter.",
+ "quota_skipped": [
+  "Faisal Alghamdi, Nasser Alkhaliwi, Ahmad Al Faida (joint): 266 questions, more than 25: the set would be dominated by one author",
+  "questions from 1 author(s); the plan is three"
+ ]
+}

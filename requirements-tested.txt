@@ -1,0 +1,14 @@
+# Versions the reported results were produced with (Python 3.11.9, Windows 11, RTX 3070 Laptop 8 GB).
+# requirements.txt gives the loose constraints; install torch from https://pytorch.org for your CUDA version (tested: 2.11.0+cu128).
+torch==2.11.0+cu128
+transformers==5.19.0
+sentence-transformers==6.1.0
+chromadb==1.5.9
+pymupdf==1.28.2
+gradio==6.9.0
+peft==0.21.2
+openai==2.41.1
+anthropic==0.80.0
+python-dotenv==1.2.2
+numpy==2.4.3
+pytest==9.1.1

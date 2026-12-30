@@ -1,0 +1,246 @@
+{
+ "weights": {
+  "Arabic quality": 20,
+  "RAG suitability": 20,
+  "Clean extraction": 15,
+  "Text density": 10,
+  "Domain relevance": 10,
+  "Evaluation potential": 10,
+  "Traceability": 5,
+  "Licensing/access": 5,
+  "Low cleaning effort": 5
+ },
+ "scores": {
+  "G tourism.sa FAQ (256 Q&A, CMS JSON)": [
+   9,
+   8,
+   10,
+   7,
+   10,
+   9,
+   7,
+   3,
+   10
+  ],
+  "H tourism.sa news (152 items, CMS JSON)": [
+   9,
+   8,
+   10,
+   10,
+   8,
+   8,
+   8,
+   3,
+   10
+  ],
+  "F BOE laws, 6 tourism-related (HTML)": [
+   9,
+   8,
+   10,
+   9,
+   6,
+   6,
+   9,
+   5,
+   10
+  ],
+  "A Current 8 MT regulation PDFs (V012)": [
+   7,
+   7,
+   5,
+   6,
+   8,
+   7,
+   8,
+   4,
+   5
+  ],
+  "D MT narrative reports (Q1-2026, Special Jun-2026)": [
+   6,
+   6,
+   4,
+   7,
+   8,
+   5,
+   7,
+   4,
+   3
+  ],
+  "C MT Annual Statistical Reports 2021-25 (PDF)": [
+   6,
+   5,
+   4,
+   6,
+   9,
+   6,
+   7,
+   4,
+   3
+  ],
+  "B MT Tourism Demand workbook (3 xlsx = 1 dataset)": [
+   6,
+   2,
+   8,
+   1,
+   9,
+   4,
+   8,
+   9,
+   6
+  ],
+  "E MT hospitality performance reports (PDF)": [
+   5,
+   3,
+   3,
+   5,
+   8,
+   4,
+   6,
+   4,
+   2
+  ],
+  "I MT revised regulations Sep-2026 (PDF)": [
+   3,
+   3,
+   1,
+   6,
+   10,
+   5,
+   7,
+   4,
+   1
+  ],
+  "K MT circulars (scanned PDF)": [
+   4,
+   3,
+   1,
+   3,
+   8,
+   3,
+   5,
+   4,
+   1
+  ],
+  "J 'Ar' MT reports that are English (ESR, WTTC, white papers)": [
+   1,
+   2,
+   8,
+   9,
+   7,
+   2,
+   7,
+   4,
+   8
+  ],
+  "M GASTAT methodology and quality reports, tourism (HTML, 3 pages)": [
+   9,
+   7,
+   9,
+   8,
+   7,
+   5,
+   8,
+   9,
+   9
+  ],
+  "N GASTAT tourism/Hajj/Umrah publications (table PDFs + xlsx)": [
+   7,
+   2,
+   6,
+   2,
+   8,
+   3,
+   8,
+   9,
+   5
+  ],
+  "O RCU AlUla annual report 2024 (PDF)": [
+   6,
+   6,
+   4,
+   9,
+   6,
+   5,
+   7,
+   4,
+   3
+  ],
+  "P Vision 2030 annual report 2025 (PDF, 164 pp)": [
+   6,
+   6,
+   4,
+   8,
+   5,
+   5,
+   7,
+   4,
+   3
+  ],
+  "Q Vision 2030 Quality of Life program document (PDF)": [
+   2,
+   4,
+   1,
+   8,
+   4,
+   3,
+   6,
+   4,
+   1
+  ],
+  "R Tourism Development Fund destination reports (PDF)": [
+   5,
+   4,
+   4,
+   5,
+   7,
+   4,
+   6,
+   2,
+   3
+  ],
+  "S Ministry of Hajj and Umrah visitor guides (PDF)": [
+   7,
+   6,
+   4,
+   6,
+   6,
+   5,
+   6,
+   4,
+   4
+  ],
+  "T tourism.sa definitions + methodology (CMS JSON, 35 items)": [
+   9,
+   6,
+   10,
+   3,
+   10,
+   5,
+   7,
+   3,
+   10
+  ],
+  "U Arabic Wikipedia, Saudi tourism places (221-article sample, API text)": [
+   9,
+   8,
+   9,
+   9,
+   7,
+   7,
+   8,
+   9,
+   9
+  ],
+  "V MIRACL-ar human-judged retrieval benchmark (external validation)": [
+   9,
+   7,
+   10,
+   6,
+   3,
+   10,
+   9,
+   10,
+   9
+  ]
+ }
+}

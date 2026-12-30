@@ -1,0 +1,25 @@
+{
+ "_about": "Take chosen for each line of video/narration/lines.json (tts_chatterbox.py, exaggeration 0.6, ClArTTS reference). Chosen by reading the Whisper transcript of every take: every word heard as written, then the shorter take (the closing motto: the slower one). v3 = seeds 7-9, v3b = seeds 30-34 for lines that needed more attempts. v4 = seeds 40-43 for the reworded c3 and g2. a1, c3 and g2 were re-chosen after checking them at the final tempo (x1.35): the first a1 take blurred «حقيقي», the old c3 wording could be heard as «لا يستشهد», and «قِسْ» was narrated as «نقيس» to avoid a weak ق.",
+ "picks": {
+  "a1": "v3/a1.take2",
+  "a2": "v3/a2.take2",
+  "a3": "v3/a3.take1",
+  "b1": "v3/b1.take1",
+  "b2": "v3/b2.take2",
+  "c1": "v3b/c1.take0",
+  "c2": "v3b/c2.take0",
+  "c3": "v4/c3.take0",
+  "d1": "v3/d1.take0",
+  "d2": "v3/d2.take1",
+  "e1": "v3/e1.take1",
+  "e2": "v3/e2.take1",
+  "f1": "v3/f1.take0",
+  "f2": "v3b/f2.take1",
+  "f3": "v3/f3.take1",
+  "f4": "v3/f4.take1",
+  "f5": "v3/f5.take2",
+  "f6": "v3/f6.take2",
+  "g1": "v3/g1.take2",
+  "g2": "v4/g2.take1"
+ }
+}

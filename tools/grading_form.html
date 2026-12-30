@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizan grading form</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --ink:#202124; --mute:#5f6368; --line:#e3e5ee; --accent:#4f29b7; --ok:#0b7a54; --bad:#b3261e; --warn:#8a5a00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#17151f; --card:#221f2e; --ink:#ece9f7; --mute:#a9a4bf; --line:#37324a; --accent:#a58bff; --ok:#5fd3a2; --bad:#ff8a80; --warn:#f0c36a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Segoe UI", Arial, sans-serif; }
+  header, main { max-width:980px; margin:0 auto; padding:16px; }
+  h1 { font-size:20px; margin:0 0 4px; color:var(--accent); }
+  .mute { color:var(--mute); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+  .ar { direction:rtl; text-align:right; font-size:20px; line-height:1.8; unicode-bidi:plaintext; white-space:pre-wrap; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
+  .label { font-weight:600; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--mute); margin-bottom:4px; }
+  .src { font-size:13px; color:var(--mute); word-break:break-all; direction:ltr; text-align:left; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  button { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 14px; border-radius:8px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.sel1 { background:var(--ok); color:#fff; border-color:var(--ok); }
+  button.sel0 { background:var(--bad); color:#fff; border-color:var(--bad); }
+  button.selna { background:var(--mute); color:#fff; border-color:var(--mute); }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  textarea { width:100%; min-height:56px; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; } .bar > i { display:block; height:100%; background:var(--accent); }
+  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--mute); margin-left:6px; }
+  details { margin:8px 0; } summary { cursor:pointer; color:var(--accent); }
+  .warn { color:var(--warn); }
+  #drop { border:2px dashed var(--line); border-radius:12px; padding:28px; text-align:center; }
+  kbd { border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mizan grading form</h1>
+  <div class="mute">Grade alone and blind. Open <b>only your own</b> <code>grader_N.csv</code>, never <code>KEY.json</code>. Everything stays in this browser tab; nothing is uploaded. Your work is saved automatically in this browser, and you export a CSV at the end.</div>
+  <details>
+    <summary>Rubric in 30 seconds (full text: eval/human_grading/RUBRIC.md)</summary>
+    <ul class="mute">
+      <li><b>Correct = 1</b> (answerable question): the answer gives the key fact of the reference answer (right number, duration, amount, condition or list item). Vague, partial, wrong-regulation, or "the documents do not contain it" = <b>0</b>.</li>
+      <li><b>Correct = 1</b> (unanswerable question, reference says it is not in the documents): the answer says the documents do not contain it and invents nothing. A confident answer = <b>0</b>.</li>
+      <li><b>Supported = 1</b> (not for refusals): the cited page really says what the answer claims. Wrong page, wrong file or no usable citation = <b>0</b>. Slower; do at least the first 15 rows.</li>
+      <li><b>Better</b> (if the sheet has this column): after grading both answers, pick A, B or tie. Tie = equal quality.</li>
+      <li>Do not grade style, spelling or length. Do not overrule the reference with your own knowledge; if you think it is wrong, grade by the reference and say so in the comment.</li>
+    </ul>
+  </details>
+</header>
+<main>
+  <div id="drop" class="card">
+    <p><b>Choose your grading sheet</b> (<code>grader_1.csv</code> or <code>grader_2.csv</code>)</p>
+    <input type="file" id="file" accept=".csv,text/csv">
+    <p class="mute">The same file works again later: your answers come back from this browser's storage.</p>
+  </div>
+  <div id="app" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin:0">
+        <div><b id="pos"></b> <span class="mute" id="who"></span></div>
+        <div class="mute"><span id="done"></span></div>
+      </div>
+      <div class="bar" style="margin-top:8px"><i id="barfill" style="width:0"></i></div>
+      <div class="row">
+        <button id="prev">&larr; Back</button>
+        <button id="next" class="primary">Next &rarr;</button>
+        <button id="first">Jump to first incomplete</button>
+        <button id="export" class="primary" style="margin-left:auto">Download my graded CSV</button>
+      </div>
+      <div class="mute" style="margin-top:6px">Keys: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> move. Click the buttons to grade.</div>
+    </div>
+    <div class="card"><div class="label">Question</div><div class="ar" id="q"></div>
+      <div class="label" style="margin-top:12px">Reference answer</div><div class="ar" id="ref"></div></div>
+    <div class="grid" id="answers"></div>
+    <div class="card" id="pickcard" hidden><div class="label">Which answer is better? (after you graded both)</div>
+      <div class="row" id="pickrow"></div>
+      <div class="mute">Pick the answer a user would prefer: more correct, then better supported. Choose <b>tie</b> when they are equally good or equally bad (for example both right, or both wrong). Ignore length and style.</div></div>
+    <div class="card"><div class="label">Comment (optional)</div><textarea id="comment" dir="auto" placeholder="e.g. partial, reference looks wrong, wrong regulation"></textarea></div>
+    <div class="card"><div id="summary" class="mute"></div></div>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var REFUSAL = "لا يحتوي السياق المتاح على إجابة";
+  var rows = [], header = [], letters = [], idx = 0, storeKey = "";
+
+  function parseCSV(text) {                              // RFC 4180: quotes, doubled quotes, newlines inside quotes
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    var out = [], row = [], cur = "", q = false, i = 0, c;
+    while (i < text.length) {
+      c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cur); cur = ""; }
+      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cur); cur = ""; if (row.length > 1 || row[0] !== "") out.push(row); row = []; }
+      else cur += c;
+      i++;
+    }
+    if (cur !== "" || row.length) { row.push(cur); out.push(row); }
+    return out;
+  }
+  function toCSV(table) {
+    return "﻿" + table.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n") + "\r\n";
+  }
+  function norm(v) {                                     // accepted label spellings, as in scripts/human_grading.py
+    v = String(v || "").trim().toLowerCase();
+    if (["1", "yes", "y", "نعم"].indexOf(v) >= 0) return "1";
+    if (["0", "no", "n", "لا"].indexOf(v) >= 0) return "0";
+    return "";
+  }
+  var PICK = "better (A, B or tie)";
+  function pickNorm(v) {                                  // "A" / "B" / "tie" or "" (as parse_pick in scripts/human_grading.py)
+    v = String(v || "").trim(); var l = v.toLowerCase();
+    if (["tie", "t", "=", "same", "equal", "تعادل", "متساوي"].indexOf(l) >= 0 || ["تعادل", "متساوي"].indexOf(v) >= 0) return "tie";
+    return /^[A-H]$/.test(v.toUpperCase()) && v.length === 1 ? v.toUpperCase() : "";
+  }
+  function col(prefix, letter) {                          // find "correct_A (0/1)" / "supported_A (...)"
+    for (var i = 0; i < header.length; i++) if (header[i].indexOf(prefix + "_" + letter + " ") === 0) return header[i];
+    return null;
+  }
+  function load(text, name) {
+    var t = parseCSV(text);
+    if (t.length < 2) { alert("This file has no rows."); return; }
+    header = t[0].map(function (h) { return h.trim(); });
+    rows = t.slice(1).map(function (r) { var o = {}; header.forEach(function (h, i) { o[h] = r[i] == null ? "" : r[i]; }); return o; });
+    letters = [];
+    header.forEach(function (h) { var m = /^correct_([A-Z]) /.exec(h); if (m) letters.push(m[1]); });
+    if (!letters.length || header.indexOf("question") < 0) { alert("This does not look like a grading sheet (no correct_A column)."); return; }
+    storeKey = "mizan-grading:" + name + ":" + rows.length + ":" + (rows[0].id || "") + ":" + (rows[rows.length - 1].id || "");
+    try {
+      var saved = JSON.parse(localStorage.getItem(storeKey) || "null");
+      if (saved) { saved.rows.forEach(function (s, i) { if (rows[i] && rows[i].id === s.id) header.forEach(function (h) { if (s[h] !== undefined && s[h] !== "") rows[i][h] = s[h]; }); }); idx = saved.idx || 0; }
+    } catch (e) {}
+    rows.forEach(function (r) { letters.forEach(function (L) { var c = col("correct", L), s = col("supported", L); if (c) r[c] = norm(r[c]) || r[c]; if (s) r[s] = norm(r[s]) || r[s]; }); });
+    document.getElementById("drop").hidden = true;
+    document.getElementById("app").hidden = false;
+    render();
+  }
+  function save() { try { localStorage.setItem(storeKey, JSON.stringify({ idx: idx, rows: rows })); } catch (e) {} }
+  function isRefusal(a) { return String(a || "").indexOf(REFUSAL) >= 0; }
+  function complete(r) {
+    return letters.every(function (L) {
+      var c = col("correct", L), s = col("supported", L), refused = isRefusal(r["answer_" + L]);
+      return norm(r[c]) !== "" && (refused || !s || true);
+    });
+  }
+  function counts() {
+    var n = rows.length, done = rows.filter(complete).length, sup = 0, supTotal = 0;
+    rows.forEach(function (r) { letters.forEach(function (L) { var s = col("supported", L); if (s && !isRefusal(r["answer_" + L])) { supTotal++; if (norm(r[s]) !== "") sup++; } }); });
+    return { n: n, done: done, sup: sup, supTotal: supTotal };
+  }
+  function setVal(col_, v) { rows[idx][col_] = v; save(); render(); }
+  function btn(text, cls, on, fn, disabled) {
+    var b = document.createElement("button"); b.textContent = text; if (on) b.className = cls; if (disabled) b.disabled = true; b.onclick = fn; return b;
+  }
+  function render() {
+    var r = rows[idx], c = counts();
+    document.getElementById("pos").textContent = "Row " + (idx + 1) + " of " + rows.length;
+    document.getElementById("who").textContent = r.id ? "(" + r.id + ")" : "";
+    document.getElementById("done").textContent = c.done + " of " + c.n + " rows have a correctness mark" + (c.supTotal ? "; support marked " + c.sup + " of " + c.supTotal : "");
+    document.getElementById("barfill").style.width = (100 * c.done / c.n) + "%";
+    document.getElementById("q").textContent = r.question;
+    document.getElementById("ref").textContent = r.reference_answer;
+    var box = document.getElementById("answers"); box.innerHTML = "";
+    letters.forEach(function (L) {
+      var cc = col("correct", L), sc = col("supported", L), ans = r["answer_" + L], refused = isRefusal(ans), card = document.createElement("div");
+      card.className = "card";
+      var lab = document.createElement("div"); lab.className = "label"; lab.textContent = "Answer " + L;
+      if (refused) { var t = document.createElement("span"); t.className = "tag"; t.textContent = "refusal"; lab.appendChild(t); }
+      var a = document.createElement("div"); a.className = "ar"; a.textContent = ans;
+      var s = document.createElement("div"); s.className = "src"; s.textContent = "sources: " + (r["sources_" + L] || "none");
+      var v1 = norm(r[cc]), row1 = document.createElement("div"); row1.className = "row";
+      var l1 = document.createElement("span"); l1.textContent = "Correct?"; row1.appendChild(l1);
+      row1.appendChild(btn("1 yes", "sel1", v1 === "1", function () { setVal(cc, "1"); }));
+      row1.appendChild(btn("0 no", "sel0", v1 === "0", function () { setVal(cc, "0"); }));
+      card.appendChild(lab); card.appendChild(a); card.appendChild(s); card.appendChild(row1);
+      if (sc) {
+        var v2 = norm(r[sc]), row2 = document.createElement("div"); row2.className = "row";
+        var l2 = document.createElement("span"); l2.textContent = "Cited page supports it?"; row2.appendChild(l2);
+        row2.appendChild(btn("1 yes", "sel1", v2 === "1", function () { setVal(sc, "1"); }, refused));
+        row2.appendChild(btn("0 no", "sel0", v2 === "0", function () { setVal(sc, "0"); }, refused));
+        if (refused) { var na = document.createElement("span"); na.className = "mute"; na.textContent = "not for refusals"; row2.appendChild(na); }
+        card.appendChild(row2);
+      }
+      box.appendChild(card);
+    });
+    var pc = document.getElementById("pickcard"), hasPick = header.indexOf(PICK) >= 0; pc.hidden = !hasPick;
+    if (hasPick) {
+      var pr = document.getElementById("pickrow"); pr.innerHTML = ""; var cur = pickNorm(r[PICK]);
+      letters.concat(["tie"]).forEach(function (L) { pr.appendChild(btn(L === "tie" ? "tie" : "Answer " + L, "sel1", cur === L, function () { setVal(PICK, L); })); });
+    }
+    var cm = document.getElementById("comment"); cm.value = r.comment || "";
+    cm.oninput = function () { rows[idx].comment = cm.value; save(); };
+    var missing = rows.length - c.done;
+    document.getElementById("summary").innerHTML = missing ? '<span class="warn">' + missing + ' row(s) still have no correctness mark.</span> You can export at any time; unfinished cells stay empty and the team will see them.' : "All rows have a correctness mark. Download your CSV and send it to the evaluator.";
+  }
+  function go(d) { idx = Math.max(0, Math.min(rows.length - 1, idx + d)); save(); render(); window.scrollTo(0, 0); }
+  document.getElementById("file").onchange = function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var rd = new FileReader(); rd.onload = function () { load(rd.result, f.name); }; rd.readAsText(f, "utf-8");
+  };
+  document.getElementById("prev").onclick = function () { go(-1); };
+  document.getElementById("next").onclick = function () { go(1); };
+  document.getElementById("first").onclick = function () { for (var i = 0; i < rows.length; i++) if (!complete(rows[i])) { idx = i; save(); render(); return; } };
+  document.getElementById("export").onclick = function () {
+    var table = [header].concat(rows.map(function (r) { return header.map(function (h) { return r[h]; }); }));
+    var blob = new Blob([toCSV(table)], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "graded.csv"; document.body.appendChild(a); a.click(); a.remove();
+  };
+  document.addEventListener("keydown", function (e) {
+    if (!rows.length || e.target.tagName === "TEXTAREA") return;
+    if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1);
+  });
+  window.__mizanGrading = { pickNorm: pickNorm, parseCSV: parseCSV, toCSV: toCSV, norm: norm, load: load, state: function () { return { rows: rows, header: header, letters: letters }; } };   // for the tests
+})();
+</script>
+</body>
+</html>

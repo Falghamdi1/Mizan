@@ -1,0 +1,111 @@
+1
+00:00:00,800 --> 00:00:05,216
+This is a real line from a Ministry of Tourism regulation.
+
+2
+00:00:05,256 --> 00:00:08,341
+This is how the model receives it after PDF extraction:
+
+3
+00:00:08,381 --> 00:00:12,768
+“does not exceed” turned into “al tazid”, and the negation is gone.
+
+4
+00:00:13,198 --> 00:00:17,509
+Stretched kashida letters alone fill almost a third of the tokens.
+
+5
+00:00:18,739 --> 00:00:25,632
+We built Mizan: a complete Gen AI system that answers from tourism regulations.
+
+6
+00:00:25,672 --> 00:00:28,830
+We built it twice, with the same documents and models.
+
+7
+00:00:28,870 --> 00:00:32,546
+The only difference: how the Arabic text is processed.
+
+8
+00:00:33,476 --> 00:00:40,424
+Standard only cleans whitespace. Mizan-lite repairs the extraction damage.
+
+9
+00:00:40,464 --> 00:00:45,986
+From there the paths are identical: an embedding model finds 20 passages,
+
+10
+00:00:46,026 --> 00:00:51,934
+a reranker keeps 4, and the base model, Qwen3-4B, writes the answer from them,
+
+11
+00:00:51,974 --> 00:00:56,723
+with a prompt we designed so that it cites the page or declines.
+
+12
+00:00:58,353 --> 00:01:02,693
+We ask Mizan: when must a facility request its classification certificate?
+
+13
+00:01:03,823 --> 00:01:09,569
+Standard missed the evidence and answered 60 days, from another regulation.
+
+14
+00:01:09,609 --> 00:01:13,625
+Mizan-lite found the right page: 180 days.
+
+15
+00:01:15,155 --> 00:01:18,508
+Then Mizan Insights explains the difference from facts computed by code,
+
+16
+00:01:18,548 --> 00:01:21,054
+and the explanation is checked before it is shown.
+
+17
+00:01:21,094 --> 00:01:26,156
+Here only Mizan-lite found the evidence, but it won't judge from a single question.
+
+18
+00:01:29,286 --> 00:01:33,243
+Then we tested it on 266 blind questions.
+
+19
+00:01:33,673 --> 00:01:39,127
+On PDFs, Mizan-lite found the right evidence for 80% of questions,
+
+20
+00:01:39,167 --> 00:01:43,835
+against 68%; the gap narrows when regulation titles are added.
+
+21
+00:01:44,265 --> 00:01:46,817
+On clean web text: no difference.
+
+22
+00:01:47,247 --> 00:01:50,960
+And the PDF index is about a third smaller.
+
+23
+00:01:52,590 --> 00:01:55,473
+In blind human grading: no loss on the web;
+
+24
+00:01:55,513 --> 00:01:58,746
+the PDF difference is not statistically distinguishable.
+
+25
+00:01:59,976 --> 00:02:03,484
+LoRA fine-tuning showed no benefit, so we kept the base model.
+
+26
+00:02:04,814 --> 00:02:08,233
+The takeaway: repairing Arabic text helps where it is damaged,
+
+27
+00:02:08,273 --> 00:02:11,188
+and does no harm where it is clean.
+
+28
+00:02:11,518 --> 00:02:16,452
+Mizan: we measure; we don't assume.

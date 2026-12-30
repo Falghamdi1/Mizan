@@ -1,0 +1,358 @@
+{
+ "pipelines": [
+  "baseline",
+  "mizan-lite+repair_lam_alef",
+  "mizan+repair_lam_alef"
+ ],
+ "settings": {
+  "chunk_size": 600,
+  "chunk_overlap": 100
+ },
+ "results": [
+  {
+   "label": "77 Ministry FAQ questions answered inside the PDFs",
+   "kind": "pdf",
+   "questions_file": "data\\web\\questions_pdf.json",
+   "n_questions": 77,
+   "fingerprint": "c1b846432f4f293566ea5fbb9fdbce7b3193b9eb17a58214b4f0e6f67e068d72",
+   "chunks": {
+    "baseline": 358,
+    "mizan-lite+repair_lam_alef": 323,
+    "mizan+repair_lam_alef": 320
+   },
+   "rows": {
+    "baseline": {
+     "n": 77,
+     "chunks": null,
+     "strict_any": 0.11688311688311688,
+     "strict_cov": 0.11688311688311688,
+     "canon_any": 1.0,
+     "canon_cov": 1.0
+    },
+    "mizan-lite+repair_lam_alef": {
+     "n": 77,
+     "chunks": null,
+     "strict_any": 0.5714285714285714,
+     "strict_any_diff": {
+      "mean": 0.45454545454545453,
+      "low": 0.33766233766233766,
+      "high": 0.5714285714285714,
+      "n": 77
+     },
+     "strict_cov": 0.5714285714285714,
+     "strict_cov_diff": {
+      "mean": 0.45454545454545453,
+      "low": 0.33766233766233766,
+      "high": 0.5714285714285714,
+      "n": 77
+     },
+     "canon_any": 1.0,
+     "canon_any_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 77
+     },
+     "canon_cov": 1.0,
+     "canon_cov_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 77
+     }
+    },
+    "mizan+repair_lam_alef": {
+     "n": 77,
+     "chunks": null,
+     "strict_any": 0.22077922077922077,
+     "strict_any_diff": {
+      "mean": 0.1038961038961039,
+      "low": 0.0,
+      "high": 0.22077922077922077,
+      "n": 77
+     },
+     "strict_cov": 0.22077922077922077,
+     "strict_cov_diff": {
+      "mean": 0.1038961038961039,
+      "low": 0.0,
+      "high": 0.22077922077922077,
+      "n": 77
+     },
+     "canon_any": 1.0,
+     "canon_any_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 77
+     },
+     "canon_cov": 1.0,
+     "canon_cov_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 77
+     }
+    }
+   }
+  },
+  {
+   "label": "10 hand-written questions",
+   "kind": "pdf",
+   "questions_file": "eval\\questions.json",
+   "n_questions": 9,
+   "fingerprint": "c1b846432f4f293566ea5fbb9fdbce7b3193b9eb17a58214b4f0e6f67e068d72",
+   "chunks": {
+    "baseline": 358,
+    "mizan-lite+repair_lam_alef": 323,
+    "mizan+repair_lam_alef": 320
+   },
+   "rows": {
+    "baseline": {
+     "n": 9,
+     "chunks": null,
+     "strict_any": 0.1111111111111111,
+     "strict_cov": 0.1111111111111111,
+     "canon_any": 1.0,
+     "canon_cov": 1.0
+    },
+    "mizan-lite+repair_lam_alef": {
+     "n": 9,
+     "chunks": null,
+     "strict_any": 0.6666666666666666,
+     "strict_any_diff": {
+      "mean": 0.5555555555555556,
+      "low": 0.2222222222222222,
+      "high": 0.8888888888888888,
+      "n": 9
+     },
+     "strict_cov": 0.6666666666666666,
+     "strict_cov_diff": {
+      "mean": 0.5555555555555556,
+      "low": 0.2222222222222222,
+      "high": 0.8888888888888888,
+      "n": 9
+     },
+     "canon_any": 1.0,
+     "canon_any_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 9
+     },
+     "canon_cov": 1.0,
+     "canon_cov_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 9
+     }
+    },
+    "mizan+repair_lam_alef": {
+     "n": 9,
+     "chunks": null,
+     "strict_any": 0.3333333333333333,
+     "strict_any_diff": {
+      "mean": 0.2222222222222222,
+      "low": 0.0,
+      "high": 0.5555555555555556,
+      "n": 9
+     },
+     "strict_cov": 0.2777777777777778,
+     "strict_cov_diff": {
+      "mean": 0.16666666666666666,
+      "low": -0.1111111111111111,
+      "high": 0.5,
+      "n": 9
+     },
+     "canon_any": 1.0,
+     "canon_any_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 9
+     },
+     "canon_cov": 1.0,
+     "canon_cov_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 9
+     }
+    }
+   }
+  },
+  {
+   "label": "51 LLM-generated questions",
+   "kind": "pdf",
+   "questions_file": "eval\\questions_large.json",
+   "n_questions": 45,
+   "fingerprint": "c1b846432f4f293566ea5fbb9fdbce7b3193b9eb17a58214b4f0e6f67e068d72",
+   "chunks": {
+    "baseline": 358,
+    "mizan-lite+repair_lam_alef": 323,
+    "mizan+repair_lam_alef": 320
+   },
+   "rows": {
+    "baseline": {
+     "n": 45,
+     "chunks": null,
+     "strict_any": 0.17777777777777778,
+     "strict_cov": 0.17777777777777778,
+     "canon_any": 0.9555555555555556,
+     "canon_cov": 0.9555555555555556
+    },
+    "mizan-lite+repair_lam_alef": {
+     "n": 45,
+     "chunks": null,
+     "strict_any": 0.9333333333333333,
+     "strict_any_diff": {
+      "mean": 0.7555555555555555,
+      "low": 0.6222222222222222,
+      "high": 0.8666666666666667,
+      "n": 45
+     },
+     "strict_cov": 0.9333333333333333,
+     "strict_cov_diff": {
+      "mean": 0.7555555555555555,
+      "low": 0.6222222222222222,
+      "high": 0.8666666666666667,
+      "n": 45
+     },
+     "canon_any": 1.0,
+     "canon_any_diff": {
+      "mean": 0.044444444444444446,
+      "low": 0.0,
+      "high": 0.1111111111111111,
+      "n": 45
+     },
+     "canon_cov": 1.0,
+     "canon_cov_diff": {
+      "mean": 0.044444444444444446,
+      "low": 0.0,
+      "high": 0.1111111111111111,
+      "n": 45
+     }
+    },
+    "mizan+repair_lam_alef": {
+     "n": 45,
+     "chunks": null,
+     "strict_any": 0.3111111111111111,
+     "strict_any_diff": {
+      "mean": 0.13333333333333333,
+      "low": 0.0,
+      "high": 0.26666666666666666,
+      "n": 45
+     },
+     "strict_cov": 0.3111111111111111,
+     "strict_cov_diff": {
+      "mean": 0.13333333333333333,
+      "low": 0.0,
+      "high": 0.26666666666666666,
+      "n": 45
+     },
+     "canon_any": 1.0,
+     "canon_any_diff": {
+      "mean": 0.044444444444444446,
+      "low": 0.0,
+      "high": 0.1111111111111111,
+      "n": 45
+     },
+     "canon_cov": 1.0,
+     "canon_cov_diff": {
+      "mean": 0.044444444444444446,
+      "low": 0.0,
+      "high": 0.1111111111111111,
+      "n": 45
+     }
+    }
+   }
+  },
+  {
+   "label": "250 web FAQ questions",
+   "kind": "web",
+   "questions_file": "data\\web\\questions_faq.json",
+   "n_questions": 250,
+   "fingerprint": "b3871676ff02f3a0472b25db325f1799ca8c65ee2aeec5166fde735a0549f3e1",
+   "chunks": {
+    "baseline": 1569,
+    "mizan-lite+repair_lam_alef": 1569,
+    "mizan+repair_lam_alef": 1565
+   },
+   "rows": {
+    "baseline": {
+     "n": 250,
+     "chunks": null,
+     "strict_any": 1.0,
+     "strict_cov": 1.0,
+     "canon_any": 1.0,
+     "canon_cov": 1.0
+    },
+    "mizan-lite+repair_lam_alef": {
+     "n": 250,
+     "chunks": null,
+     "strict_any": 0.92,
+     "strict_any_diff": {
+      "mean": -0.08,
+      "low": -0.116,
+      "high": -0.048,
+      "n": 250
+     },
+     "strict_cov": 0.92,
+     "strict_cov_diff": {
+      "mean": -0.08,
+      "low": -0.116,
+      "high": -0.048,
+      "n": 250
+     },
+     "canon_any": 1.0,
+     "canon_any_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 250
+     },
+     "canon_cov": 1.0,
+     "canon_cov_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 250
+     }
+    },
+    "mizan+repair_lam_alef": {
+     "n": 250,
+     "chunks": null,
+     "strict_any": 0.092,
+     "strict_any_diff": {
+      "mean": -0.908,
+      "low": -0.944,
+      "high": -0.872,
+      "n": 250
+     },
+     "strict_cov": 0.092,
+     "strict_cov_diff": {
+      "mean": -0.908,
+      "low": -0.944,
+      "high": -0.872,
+      "n": 250
+     },
+     "canon_any": 1.0,
+     "canon_any_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 250
+     },
+     "canon_cov": 1.0,
+     "canon_cov_diff": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 250
+     }
+    }
+   }
+  }
+ ],
+ "skipped": []
+}
